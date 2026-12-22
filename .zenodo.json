@@ -1,0 +1,28 @@
+{
+  "title": "The dynamic Maxwell problem in complex time",
+  "description": "<p>We follow the equilibrium points of the electric field of N charges in uniform motion, over all times, as complex points. For all signs of the charges together there are 2<sup>N-2</sup>(N-1)(9(N-2)<sup>2</sup>+4) zeros at a general time, and over complex time they form an irreducible algebraic curve. Over the whole of complex time the zeros meet 9&middot;2<sup>N-4</sup>N(N-1)(N-2)(15N-29) times, in pairs and at different times, which bounds the number of births and deaths of real equilibria. By moving the time along loops in the complex plane we can permute the zeros in all possible ways. At late times the equilibria have limiting velocities, the same in the past and in the future. These are the equilibria of the same charges in hyperbolic space, placed at their velocities, and to leading order the magnetic field vanishes there too. There are equilibria faster than light exactly when the flux of the field through the light cone changes sign. The statements about late times hold for charges which scatter and fly apart. For large N a typical complex zero is close to a common point of the light cones of 3 random charges. In spacetime these common points form a canonical curve of genus 5.</p><p>The record contains the paper and the Python programs used for the computations.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Opus 5.6"
+    },
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    }
+  ],
+  "keywords": [
+    "point charges",
+    "Maxwell equations",
+    "moving charges",
+    "equilibrium points",
+    "Maxwell conjecture",
+    "complex zeros",
+    "algebraic curves",
+    "monodromy",
+    "hyperbolic space",
+    "light cones"
+  ]
+}
