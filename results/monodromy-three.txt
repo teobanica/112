@@ -1,0 +1,10 @@
+zeros 52
+loop 1 error 2e-13, separation 2e+00, moved 44
+loop 2 error 2e-13, separation 2e+00, moved 46
+loop 3 error 3e-13, separation 2e+00, moved 2
+loop 4 error 2e-13, separation 2e+00, moved 46
+loop 5 error 1e-13, separation 2e+00, moved 2
+loop 6 error 2e-13, separation 2e+00, moved 0
+loop 7 error 6e-14, separation 2e+00, moved 33
+loop 8 error 7e-14, separation 2e+00, moved 16
+orbits 1  odd generator True  cycle of prime length 29  so the group is S_52: True

@@ -1,0 +1,42 @@
+sample 0 births and deaths {'+-+': 'birth 1.213 death 1.615', '+--': 'birth -3.537 death -0.615'}
+sample 1 births and deaths {}
+sample 2 births and deaths {'+++': 'birth -4.765 death -4.267 birth 2.706 death 5.015', '+-+': 'birth -2.527 death -2.526', '+--': 'birth -2.301 death -2.300'}
+sample 3 births and deaths {'+-+': 'birth -4.959 death -3.573 birth -2.152 death -1.827'}
+sample 4 births and deaths {}
+sample 5 births and deaths {'+--': 'birth -1.094 death -0.999', '++-': 'birth -0.437 death -0.153 birth 0.122 death 0.171 birth 0.582 death 0.596'}
+sample 6 births and deaths {}
+sample 7 births and deaths {'+++': 'birth -2.380 death -2.266', '+--': 'birth 0.814 death 0.877'}
+sample 8 births and deaths {'+-+': 'birth -4.515 death -4.344 birth -3.786 birth -3.489 death -0.772 death -0.680'}
+sample 9 births and deaths {}
+sample 10 births and deaths {'+--': 'birth -1.205 death -0.086 birth -0.056 death 0.978', '++-': 'birth 2.257 birth 3.788 death 4.856 death 5.970'}
+sample 11 births and deaths {'+-+': 'death -6.862 death -2.965 birth 7.220 birth 7.575'}
+sample 12 births and deaths {'++-': 'birth -2.455 death -0.933 birth 0.495 death 0.502 birth 1.363 death 2.285 birth 4.219 death 7.151'}
+sample 13 births and deaths {'+--': 'birth 0.829 birth 1.065 death 1.106 death 1.382', '++-': 'birth 2.678 death 2.985'}
+sample 14 births and deaths {}
+sample 15 births and deaths {'+++': 'birth 3.641 death 3.757'}
+sample 16 births and deaths {'+--': 'birth -1.002 death -0.833 birth -0.744 death -0.629 birth -0.230 death -0.191 birth 0.162 death 0.364', '++-': 'birth 1.958 death 3.324 birth 4.179 death 5.685'}
+sample 17 births and deaths {'++-': 'birth -0.167 birth 0.151 death 0.226 death 0.245 birth 0.262 birth 0.270 death 0.309 death 0.893'}
+sample 18 births and deaths {'+--': 'birth -0.488 death -0.469 birth 0.472 death 0.527'}
+sample 19 births and deaths {'+-+': 'birth -4.221 death -3.345 birth 0.934 death 1.875'}
+sample 20 births and deaths {}
+sample 21 births and deaths {'+++': 'birth 15.529 death 16.518'}
+sample 22 births and deaths {}
+sample 23 births and deaths {}
+sample 24 births and deaths {'++-': 'birth 1.090 death 1.209 birth 1.250 death 1.355'}
+sample 25 births and deaths {'+++': 'birth 4.510 death 4.622', '++-': 'birth -0.871 death -0.197 birth -0.142 death -0.125'}
+sample 26 births and deaths {'+--': 'birth 6.203 birth 6.800 death 8.893 death 11.119'}
+sample 27 births and deaths {'+-+': 'birth -0.603 death -0.188'}
+sample 28 births and deaths {'+-+': 'birth -0.250 death -0.246', '+--': 'birth 1.858 birth 3.103 death 4.023 death 4.464', '++-': 'birth -0.415 death -0.315 birth 1.203 death 1.665'}
+sample 29 births and deaths {'+++': 'birth -1.470 death -1.469'}
+sample 30 births and deaths {}
+sample 31 births and deaths {'++-': 'birth 3.086 death 3.509'}
+sample 32 births and deaths {'+++': 'birth 1.608 death 1.706', '+-+': 'birth -1.633 death -1.288', '+--': 'birth -1.468 death -1.153 birth 0.127 death 0.731', '++-': 'birth 0.644 death 0.749'}
+sample 33 births and deaths {'+--': 'birth 0.725 death 1.152 birth 3.961 death 3.987 birth 7.703 death 8.858'}
+sample 34 births and deaths {}
+sample 35 births and deaths {}
+sample 36 births and deaths {'++-': 'birth 2.302 death 2.325'}
+sample 37 births and deaths {'+++': 'birth 1.455 death 1.575 birth 1.931 death 1.934', '+-+': 'birth -2.504 death -0.902 birth -0.746 death 0.203', '+--': 'birth 0.780 death 0.871'}
+sample 38 births and deaths {'++-': 'birth 6.107 death 7.067'}
+sample 39 births and deaths {}
+proved: births 76, deaths 76, in 28 of 40 samples, mean number 3.80, largest 12
+largest distance from the origin 1773, classes with different numbers of births and deaths: []

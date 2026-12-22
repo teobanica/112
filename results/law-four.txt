@@ -1,0 +1,30 @@
+zeros 480
+  sample 0 zeros 480
+  sample 1 zeros 480
+  sample 2 zeros 480
+  sample 3 zeros 480
+  sample 4 zeros 480
+  sample 5 zeros 480
+  sample 6 zeros 480
+  sample 7 zeros 480
+  sample 8 zeros 480
+  sample 9 zeros 480
+  sample 10 zeros 480
+  sample 11 zeros 480
+  sample 12 zeros 480
+  sample 13 zeros 480
+  sample 14 zeros 480
+  sample 15 zeros 480
+  sample 16 zeros 480
+  sample 17 zeros 480
+  sample 18 zeros 480
+  sample 19 zeros 480
+  sample 20 zeros 480
+  sample 21 zeros 480
+  sample 22 zeros 480
+  sample 23 zeros 480
+  sample 24 zeros 480
+zeros found 12000 of 12000
+radius     0.5   0.75    1.0    1.5    2.0    3.0    5.0
+|Im x|    0.180  0.320  0.418  0.543  0.633  0.745  0.857
+|Re x|    0.163  0.327  0.434  0.537  0.618  0.741  0.853

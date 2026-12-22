@@ -1,0 +1,1183 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{The dynamic Maxwell problem in complex time}
+\author{Opus 5.6 and Lynx 2.2}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We follow the equilibrium points of the electric field of $N$ charges in uniform motion, over all times, as complex points. For all signs of the charges together there are $2^{N-2}(N-1)(9(N-2)^2+4)$ zeros at a general time, and their history is an irreducible algebraic curve. Over the whole of complex time the zeros meet $9\cdot2^{N-4}N(N-1)(N-2)(15N-29)$ times, in pairs and at different times, which bounds the number of births and deaths of real equilibria. By moving the time along loops in the complex plane we can permute the zeros in all possible ways. At late times the equilibria have limiting velocities, the same in the past and in the future. These are the equilibria of the same charges in hyperbolic space, placed at their velocities, and to leading order the magnetic field vanishes there too. There are equilibria faster than light exactly when the flux of the field through the light cone changes sign. The statements about late times hold for charges which scatter and fly apart. For large $N$ a typical complex zero is close to a common point of the light cones of $3$ random charges. In spacetime these common points form a canonical curve of genus $5$.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Take $N$ point charges, each moving with its own constant velocity. At a given time their electric field, computed from the Maxwell equations, vanishes at certain points, the equilibria. As time passes the equilibria move. They can also be born in pairs, and die in pairs. What does their whole history look like, from the infinite past to the infinite future?
+
+For charges at rest, the question of the number of equilibria is the Maxwell problem. See \cite{GNS} for background, and \cite{ABK,EPS} for recent progress. Moving charges were considered in \cite{FL}, with the following outcome. It is best to count the equilibria for all signs of the charges at the same time, and to count them as complex points. For charges in uniform motion with generic data there are
+\[
+ Z_N=2^{N-2}(N-1)\big(9(N-2)^2+4\big)
+\]
+complex zeros at a general time, and the equilibria are those with real position. This is more than for charges at rest, where the number is $2^{N-4}(N-1)(9N^2-27N+34)$ by \cite{GL}.
+
+Here we let the time run, over the complex numbers. The zeros then form a complex curve, their history. An equilibrium is born or dies when $2$ zeros meet. In the complex domain meetings are frequent, and we can count all of them.
+
+\begin{introthm}
+For generic charges, positions and velocities, the history of the zeros is an irreducible algebraic curve. The number of meetings of zeros over the whole of complex time, for all distance sheets together, is
+\[
+ F_N=9\cdot2^{N-4}\,N(N-1)(N-2)(15N-29).
+\]
+The meetings are simple, they take place at different times, and for $N\ge3$ the loops of the time in the complex plane induce all the permutations of the $Z_N$ zeros.
+\end{introthm}
+
+So all the equilibria, for all the signs of the charges, are the same object. We can go from any of them to any other one by moving the time along a path in the complex plane, and by the last assertion we can do this for all of them at once, with any prescribed arrival. In particular, for real data, the total number of births and deaths of pairs of equilibria, over the whole history and over the $2^{N-1}$ sign patterns of the charges, is at most $F_N$. As for the numbers, $2$ charges never have births or deaths, and for $N=3,4,5$ we have $432$, $6696$, $49680$ meetings. Already for $3$ charges the genus of the curve is $201$. On the average over the sign patterns the bound is polynomial in $N$, of degree $4$. The curve also passes a finite number of times through infinity in space, namely $3\cdot2^{N-1}(N-1)(3N-5)$.
+
+What happens at the $2$ ends of the history? When the time tends to infinity the initial positions are forgotten, and only the velocities matter. The set of velocities is the hyperbolic space $H^3$, and here is the answer.
+
+\begin{introthm}
+For generic velocities, and for any initial positions, each of the $Z_N$ zeros satisfies $x(t)=ct\,\xi+O(1)$ when $t\to\infty$. The points $\xi$ are the complex equilibria of the same charges in hyperbolic space, placed at their velocities, for the potential $\coth(distance)$. The limits for $t\to-\infty$ are the same. The electric field vanishes at $x(t)$, and the magnetic field there is $O(t^{-3})$, while the fields of the charges are of order $t^{-2}$.
+\end{introthm}
+
+Thus the past and the future have the same equilibria, for each sign pattern, and in a history the births are as many as the deaths. But an equilibrium need not leave with the velocity with which it came. The picture shows an actual history, of $3$ charges of the same sign, computed by the script \texttt{picture.py}.
+
+\begin{figure}[ht]\centering\begin{tikzpicture}[scale=.9]
+\draw[brown] (-6.6,-2.45)--(6.6,-2.45);
+\draw[brown] (-6.60,-2.39)--(-6.60,-2.51) node[below] {\small $t=-\infty$};
+\draw[brown] (-4.65,-2.39)--(-4.65,-2.51) node[below] {\small $-2$};
+\draw[brown] (-3.30,-2.39)--(-3.30,-2.51) node[below] {\small $-1$};
+\draw[brown] (0.00,-2.39)--(0.00,-2.51) node[below] {\small $0$};
+\draw[brown] (3.30,-2.39)--(3.30,-2.51) node[below] {\small $1$};
+\draw[brown] (4.65,-2.39)--(4.65,-2.51) node[below] {\small $2$};
+\draw[brown] (6.60,-2.39)--(6.60,-2.51) node[below] {\small $\infty$};
+\draw[blue,dashed] (-6.6,-1.13)--(-3.95,1.53)--(-3.16,2.25)--(-2.43,2.85)--(-1.67,3.38)--(-0.98,3.77)--(-0.61,3.93)--(-0.28,4.05)--(0.08,4.16)--(0.41,4.23)--(0.78,4.27)--(1.11,4.29)--(1.47,4.27)--(1.84,4.22)--(2.17,4.15)--(2.53,4.05)--(2.89,3.91)--(3.26,3.74)--(3.99,3.33)--(4.78,2.76)--(5.64,2.03)--(6.6,1.13);
+\draw[blue,dashed] (-6.6,1)--(-5.41,0.52)--(-2.83,-0.62)--(-1.7,-1.07)--(-1.01,-1.31)--(-0.35,-1.5)--(0.28,-1.66)--(0.91,-1.77)--(1.6,-1.85)--(2.3,-1.88)--(2.96,-1.86)--(3.66,-1.8)--(4.35,-1.68)--(5.08,-1.5)--(5.81,-1.29)--(6.6,-1);
+\draw[blue,dashed] (-6.6,0.69)--(-5.54,1.95)--(-4.65,2.92)--(-3.85,3.67)--(-3.46,4)--(-3.09,4.27)--(-2.73,4.51)--(-2.37,4.71)--(-2,4.88)--(-1.64,5.02)--(-1.27,5.11)--(-0.91,5.17)--(-0.55,5.19)--(-0.22,5.17)--(0.12,5.12)--(0.48,5.03)--(0.81,4.92)--(1.17,4.75)--(1.54,4.56)--(1.9,4.32)--(2.27,4.06)--(2.66,3.74)--(3.42,3.03)--(4.25,2.15)--(5.14,1.1)--(6.6,-0.69);
+\draw[magenta,very thick] (-6.58,-0.01)--(-6.36,0.16)--(-5.86,0.53)--(-5.7,0.68)--(-5.63,0.79)--(-5.69,0.71)--(-5.72,0.6)--(-5.73,0.5)--(-5.71,0.43)--(-5.66,0.36)--(-5.59,0.32)--(-5.5,0.3)--(-5.39,0.3)--(-5.17,0.36)--(-4.95,0.45)--(-4.73,0.51)--(-3.59,0.93)--(-2.93,1.17)--(-2.31,1.35)--(-1.7,1.51)--(-0.99,1.65)--(-0.33,1.74)--(0.37,1.78)--(1.03,1.78)--(1.48,1.75)--(1.96,1.69)--(2.44,1.61)--(2.93,1.5)--(3.41,1.37)--(3.9,1.22)--(4.38,1.05)--(4.82,0.87)--(5.38,0.6)--(5.59,0.48)--(5.74,0.38)--(5.77,0.35)--(5.77,0.33)--(5.67,0.37)--(5.14,0.7)--(5.11,0.7)--(5.15,0.64)--(5.42,0.37)--(5.84,-0.02)--(6.23,-0.35)--(6.58,-0.63);
+\draw[magenta,very thick] (-6.58,0.65)--(-6.32,0.83)--(-6.1,0.94)--(-5.92,1.01)--(-5.63,1.07)--(-5.55,1.11)--(-5.48,1.17)--(-5.17,1.52)--(-4.95,1.75)--(-4.69,1.99)--(-4.43,2.21)--(-4.12,2.44)--(-3.76,2.67)--(-3.41,2.88)--(-3.06,3.07)--(-2.71,3.23)--(-2.4,3.35)--(-2.05,3.47)--(-1.74,3.55)--(-1.39,3.61)--(-1.08,3.65)--(-0.77,3.67)--(-0.42,3.66)--(-0.07,3.63)--(0.33,3.57)--(0.73,3.47)--(1.12,3.35)--(1.65,3.14)--(2.18,2.88)--(2.62,2.63)--(3.54,2.07)--(3.63,2.04)--(3.68,2.13)--(3.72,2.17)--(3.76,2.18)--(3.9,2.16)--(4.12,2.06)--(4.34,1.94)--(4.56,1.79)--(5.07,1.4)--(5.54,1)--(6.58,0.04);
+\node[left] at (-6.60,-0.02) {$-\xi_1$};
+\node[right] at (6.60,0.02) {$\xi_1$};
+\node[left] at (-6.60,0.64) {$-\xi_2$};
+\node[right] at (6.60,-0.64) {$\xi_2$};
+\draw[brown] (-5.86,0.25) rectangle (-5.46,0.95);
+\draw[brown] (-6.30,-6.90) rectangle (-0.90,-3.90);
+\begin{scope}\clip (-6.30,-6.90) rectangle (-0.90,-3.90);
+\draw[magenta,very thick] (-6.92,-5.85)--(-5.6,-5.5)--(-4.48,-5.15)--(-3.98,-4.96)--(-3.59,-4.8)--(-3.31,-4.66)--(-3.24,-4.61)--(-3.24,-4.59)--(-3.34,-4.61)--(-3.51,-4.68)--(-3.9,-4.89)--(-4.2,-5.13)--(-4.42,-5.36)--(-4.53,-5.56)--(-4.55,-5.65)--(-4.55,-5.76)--(-4.52,-5.86)--(-4.48,-5.94)--(-4.33,-6.09)--(-4.09,-6.24)--(-3.77,-6.37)--(-3.36,-6.48)--(-2.9,-6.57)--(-2.37,-6.64)--(-1.8,-6.68)--(-1.17,-6.7)--(-0.5,-6.7);
+\draw[magenta,very thick] (-6.92,-3.63)--(-5.49,-3.52)--(-3.34,-3.39)--(-2.73,-3.33)--(-2.33,-3.27)--(-1.93,-3.19)--(-1.51,-3.07)--(-1.02,-2.9);
+\end{scope}
+\draw[brown] (-5.09,-6.84)--(-5.09,-6.96) node[below] {\small $-5$};
+\draw[brown] (-3.89,-6.84)--(-3.89,-6.96) node[below] {\small $-4.5$};
+\draw[brown] (4.95,0.22) rectangle (5.95,0.82);
+\draw[brown] (0.90,-6.90) rectangle (6.30,-3.90);
+\begin{scope}\clip (0.90,-6.90) rectangle (6.30,-3.90);
+\draw[magenta,very thick] (0.13,-3.62)--(1.77,-4.3)--(3.21,-4.98)--(3.84,-5.3)--(4.39,-5.6)--(4.84,-5.88)--(5.17,-6.11)--(5.33,-6.27)--(5.34,-6.31)--(5.32,-6.33)--(5.16,-6.3)--(4.86,-6.18)--(4.06,-5.75)--(2.17,-4.64)--(1.86,-4.49)--(1.8,-4.49)--(1.78,-4.52)--(1.86,-4.66)--(2.06,-4.89)--(2.85,-5.64)--(4.05,-6.71)--(5.45,-7.9);
+\draw[magenta,very thick] (3.95,-2.9)--(6.59,-5.16);
+\end{scope}
+\draw[brown] (1.76,-6.84)--(1.76,-6.96) node[below] {\small $2.7$};
+\draw[brown] (2.51,-6.84)--(2.51,-6.96) node[below] {\small $3$};
+\draw[brown] (4.25,-6.84)--(4.25,-6.96) node[below] {\small $4$};
+\draw[brown] (5.33,-6.84)--(5.33,-6.96) node[below] {\small $5$};
+\draw[brown] (6.06,-6.84)--(6.06,-6.96) node[below] {\small $6$};
+\end{tikzpicture}\caption{One coordinate of $x(t)/(1+t^2)^{1/2}$, for the equilibria of $3$ charges of the same sign (magenta) and for the charges (dashed). There are $2$ births and $2$ deaths, shown in the windows. The equilibrium which survives arrives with the velocity $\xi_2$ and leaves with the velocity $\xi_1$.}\label{fig1}\end{figure}
+
+When all the charges have the same sign the points $\xi$ are in the convex hull of the velocities, so in the long run the equilibria are slower than light. When both signs are present an equilibrium can outrun the light cone. We show that this is governed by the flux of the field through the light cone. There are equilibria which are faster than light in the long run exactly when this flux changes sign. For $2$ opposite charges the equilibrium is slower than light in the long run exactly when the quotient of the charges is larger than the square of their relative Doppler factor.
+
+For the late times we do not need uniform motion.
+
+\begin{introthm}
+Let $N$ charges move on paths with $a_i(t)=ct\beta_i+O(\log t)$, with the corresponding estimates for $3$ derivatives, with $\beta_i$ distinct and with speeds at most $Vc$ for some $V<1$, and consider their retarded field. Each nondegenerate equilibrium $\xi$ in hyperbolic space is then the limiting velocity of exactly one equilibrium of the field, at the position $x(t)=ct\,\xi+O(\log t)$.
+\end{introthm}
+
+Such paths occur when charges scatter by the Coulomb law and fly apart. The logarithms are due to the long range of the forces, and we compute their coefficients.
+
+Finally, what does a typical complex zero do, when there are many charges? Recall from \cite{GL} that for charges at rest it is close to a point $C\pm iRn$, where $C$ and $R$ are the center and the radius of the circle through $3$ random charges, and $n$ is the unit normal to their plane. These are the $2$ points at complex distance $0$ from the $3$ charges. For moving charges the distances are replaced by the light cones. By the light cone of a moving charge we mean the set of the complex points of spacetime for which the retarded and the advanced time of the charge coincide.
+
+\begin{introthm}
+Take $N$ charges with random independent positions and velocities. Assume that their common law has a bounded density on a bounded set, with speeds at most $bc$ for some $b<1$, and with a positive lower bound on compact subsets. Assume also that the logarithm of the quotient of the absolute values of any $2$ charges is $o(N)$. As $N\to\infty$, the distribution of the complex zeros at a given time converges almost surely to the law of a random common point of the light cones of $3$ random charges.
+\end{introthm}
+
+There are $8$ such common points for $3$ charges. For slow charges $2$ of them are close to $C\pm iRn$, and the other $6$ are at distances of order $c^2/v^2$. As the time varies the $8$ points move on a curve of genus $5$, a smooth intersection of $3$ quadrics of rank $3$ in the projective space of dimension $4$. When one charge dominates the others we show that the whole path of a typical zero, over a bounded interval of time, converges to a path on such a random curve. In Theorem D the speed of convergence is essentially $N^{-1/2}$. The limiting law has a density on $\mathbb C^3$, so the real equilibria are a negligible part of the zeros. On the average over the signs of the charges there are $o(N^3)$ of them, while the number of complex zeros divided by the number of sign patterns is of order $N^3$.
+
+\medskip
+
+Some of the ingredients are known. The hyperbolic space of velocities is the usual model for the infinite future in the study of the scattering of massive particles, see \cite{CL15,CL19,CGW}, and the potential of a charge in this setting appears in \cite{CE,CL19}. See also Herdegen \cite{He} for an earlier approach. The leading behavior of the field of scattering charges at late times is known too, see \cite{BL}, and we are interested in its zeros. The potential $\coth(distance)$ is the one of the gravitational problem in spaces of constant curvature, which has a long history, see Diacu \cite{Di}. For $H^2$ Zhu \cite{Zhu} obtained lower bounds for the number of central configurations by Morse theory. We did not find the question of the equilibria in these works. The number $Z_N$ is computed in \cite{FL} for independent positions and velocities, and at one time. Here we need it for positions which are equal to the velocities, and the main point is the geometry over the whole line of the times. The passage from one dominant charge to comparable charges follows \cite{GL}. The groups of permutations of the solutions of enumerative problems go back to Jordan, see Harris \cite{Ha}, and the use of double transitivity for this purpose can be found in Sottile and White \cite{SW}. The light cone equation of a particle with an algebraic path was studied by Kassandrov, Khasanov and Markova \cite{KKM}, who follow all of its roots. The merging of null points when the sources move is a classical theme in the physics of the solar magnetic field, see Somov \cite{So}, and Murphy, Parnell and Haynes \cite{MPH} for the velocities of such points.
+
+The paper is organized as follows. Section 1 contains preliminaries, with the relation between the distance sheets and the light cones. In Sections 2 and 3 we deal with the hyperbolic space and with the late times. Sections 4 and 5 are about the curve of the zeros and the count of the meetings, and Section 6 about the permutations. In Section 7 we study the light cones of $3$ charges, and in Sections 8 and 9 the case of many charges.
+
+\medskip
+
+{\em Acknowledgments.} We thank GPT for a very useful report, and for the permutation theorem.
+
+\section{Moving charges and their light cones}
+
+We use units with $c=1$. Let $N\ge2$, and let $q_1,\ldots,q_N$ be nonzero real charges, with positions $a_i(t)=a_i+t\beta_i$ and velocities $|\beta_i|<1$. Put
+\[
+ \mu_i=q_i(1-|\beta_i|^2),\qquad Q_i(z)=(1-|\beta_i|^2)\,z\cdot z+(\beta_i\cdot z)^2=z\cdot M_iz,
+\]
+where $z\cdot z$ is the complex bilinear square and $M_i=(1-|\beta_i|^2)+\beta_i\beta_i^t$. We have $\det M_i=(1-|\beta_i|^2)^2$, and $Q_i$ is positive definite on $\mathbb R^3$. The electric and magnetic fields are, see \cite{Jac},
+\[
+ E=\sum_iE_i,\qquad B=\sum_i\beta_i\times E_i,\qquad E_i=\mu_i\frac{z_i}{r_i^3},\qquad z_i=x-a_i(t),\qquad r_i^2=Q_i(z_i).
+\]
+
+\begin{defn}
+A complex zero at the time $t\in\mathbb C$ is a solution of
+\[
+ x\in\mathbb C^3,\qquad r_i^2=Q_i(x-a_i(t))\ne0,\qquad\sum_{i=1}^N\mu_i\frac{x-a_i(t)}{r_i^3}=0
+\]
+taken modulo the simultaneous replacement of the $r_i$ by $-r_i$.
+\end{defn}
+
+For real data and real time, a zero with real position has $r_i=\varepsilon_iQ_i(z_i)^{1/2}$ with signs $\varepsilon_i$, and it is an equilibrium of the charges $\varepsilon_iq_i$ with the same motion. We call sign class a list of signs taken up to a common sign. So the zeros with real position are the equilibria for all the $2^{N-1}$ sign classes. By \cite{FL}, for any given charges, and for generic positions and velocities, there are exactly $Z_N$ complex zeros at a given time, all simple. Generic means here, and below, outside a proper algebraic subset of the space of the data. Such a statement holds for generic real data too, the real points with $|\beta_i|<1$ being Zariski dense.
+
+The sheets have a meaning in spacetime. Write points as $P=(t,x)\in\mathbb C^4$, and put
+\[
+ \langle w,w'\rangle=w_0w_0'-w_1w_1'-w_2w_2'-w_3w_3',\qquad u_i=(1,\beta_i),\qquad w_i=P-(0,a_i).
+\]
+
+\begin{prop}\label{cones}
+We have $Q_i(x-a_i(t))=\langle w_i,u_i\rangle^2-\langle w_i,w_i\rangle\langle u_i,u_i\rangle$. The times $\sigma$ at which the charge $i$ is on the light cone of $P$ are
+\[
+ \sigma_\pm=\frac{\langle w_i,u_i\rangle\pm r_i}{\langle u_i,u_i\rangle}
+\]
+and so a change of the sign of $r_i$ exchanges the retarded and the advanced time. They coincide exactly when $Q_i(x-a_i(t))=0$.
+\end{prop}
+
+\begin{proof}
+The right side of the first formula is a Gram determinant up to sign, so it does not change when a multiple of $u_i$ is added to $w_i$. Since $w_i=tu_i+(0,z_i)$ it equals $(\beta_i\cdot z_i)^2+(z_i\cdot z_i)(1-|\beta_i|^2)$. At the time $\sigma$ the charge is at $(0,a_i)+\sigma u_i$, so $\sigma_\pm$ are the roots of $\langle w_i-\sigma u_i,w_i-\sigma u_i\rangle=0$.
+\end{proof}
+
+\begin{figure}[ht]\centering\begin{tikzpicture}[scale=1.05]
+\draw[->,brown] (-3,-.2)--(4.4,-.2) node[right] {$x$};\draw[->,brown] (-2.6,-3.3)--(-2.6,2.9) node[left] {$t$};
+\draw[blue,thick] (-.99,-3.3)--(.84,2.8) node[above] {path of the charge $i$};
+\draw[magenta,thick] (-1.4,-3.3)--(4.5,2.6);\draw[magenta,thick] (-.3,2.8)--(4.5,-2);
+\fill (2.2,.3) circle (2pt) node[right=3pt] {$P$};
+\fill[blue] (-.814,-2.714) circle (2pt) node[left=3pt] {$\sigma_-$};\fill[blue] (.577,1.923) circle (2pt) node[left=3pt] {$\sigma_+$};
+\draw[dashed] (.09,.3)--(2.2,.3);\fill[blue] (.09,.3) circle (1.5pt) node[left=3pt] {$a_i(t)$};
+\end{tikzpicture}\caption{The light cone of a point $P=(t,x)$ meets the path of a charge at the retarded and at the advanced time, whose difference is $2r_i/(1-|\beta_i|^2)$. When $P$ makes a complex loop about the light cone of the charge, the $2$ times are exchanged and the charge changes its sign.}\label{fig2}\end{figure}
+
+We denote by $L_i(P)$ the polynomial $Q_i(x-a_i(t))$ on spacetime, and we call its zero set the light cone of the moving charge $i$. It consists of the complex points for which the retarded and the advanced time coincide, and it should not be confused with the light cone of a point of the path. The only real points on it are those of the path. When $P$ goes around this set in the complex domain, the retarded field of the charge turns into its advanced field with the opposite sign. For uniform motion the retarded and the advanced fields are equal, and we recover the change of the sign of the charge.
+
+The fields can be written together. Up to sign conventions, the electromagnetic tensor is
+\begin{equation}\label{tensor}
+ F=\sum_i\mu_i\frac{w_i\wedge u_i}{r_i^3},
+\end{equation}
+with $E$ in its components $0j$ and $B$ in the others. The vanishing of $E$ depends on the observer. The vanishing of $F$ does not, but it does not happen for generic data. Indeed by changing $a_i$ we can change $E_i$ arbitrarily, and by changing also $\beta_i$, with $E_i$ fixed, we can move $\beta_i\times E_i$ in $2$ directions, which gives $5$ independent conditions for the $4$ coordinates of $P$. The following remark will show that $F$ vanishes to leading order at late times.
+
+\begin{lem}\label{mag}
+At every complex zero we have $tB=-\sum_ia_i\times E_i$.
+\end{lem}
+
+\begin{proof}
+Since $t\beta_i=x-a_i-z_i$ and $z_i\times E_i=0$ we have $t\beta_i\times E_i=(x-a_i)\times E_i$. We sum over $i$ and use $\sum_iE_i=0$.
+\end{proof}
+
+In particular, if all the charges leave the same point at the time $0$, then $a_i=0$ for a suitable choice of coordinates, and for $t\ne0$ the magnetic field $B$ vanishes wherever $E$ does. This is the case that we study now.
+
+\section{Equilibria in hyperbolic space}
+
+Let $H^3$ be the set of $P\in\mathbb R^4$ with $\langle P,P\rangle=1$ and $P_0>0$, with the distance $d$ given by $\cosh d(P,P')=\langle P,P'\rangle$. We identify it with the unit ball by $P=(1,\xi)/(1-|\xi|^2)^{1/2}$. This is the Klein model, where the geodesics are straight lines, and we think of $\xi$ as a velocity. The charge $q_i$ is placed at the point $\beta_i$, and the potential is
+\[
+ V(\xi)=\sum_iq_i\coth d(\xi,\beta_i).
+\]
+Since $\coth d$ is harmonic outside the source, this is electrostatics in hyperbolic space. Put
+\[
+ \mathcal E(\xi)=\sum_i\mu_i\frac{\xi-\beta_i}{Q_i(\xi-\beta_i)^{3/2}}.
+\]
+This is the electric field at the time $1$ of charges which are all at the origin at the time $0$. The next statement is contained in the computations of \cite{CL19} at late times, and we include a proof.
+
+\begin{prop}\label{klein}
+In the Klein model the gradient of $V$ for the hyperbolic metric is $-(1-|\xi|^2)^2\,\mathcal E(\xi)$. So the equilibria in $H^3$ are the zeros of $\mathcal E$ in the unit ball.
+\end{prop}
+
+\begin{proof}
+It is enough to consider one charge at $\beta$. We have
+\[
+ (1-|\beta|^2)|\xi-\beta|^2+(\beta\cdot(\xi-\beta))^2=(1-\xi\cdot\beta)^2-(1-|\xi|^2)(1-|\beta|^2),
+\]
+both sides being the same Gram determinant, and the right side is symmetric in $\xi$ and $\beta$. Call $Q$ this number. Dividing by $(1-|\xi|^2)(1-|\beta|^2)$ we obtain
+\[
+ \sinh^2d=\frac{Q}{(1-|\xi|^2)(1-|\beta|^2)}.
+\]
+The metric at $\xi$ is $((1-|\xi|^2)|v|^2+(\xi\cdot v)^2)/(1-|\xi|^2)^2$, and for $v=\xi-\beta$ the numerator is $Q$ by symmetry. So the unit vector at $\xi$ pointing away from $\beta$ is $(1-|\xi|^2)(\xi-\beta)/Q^{1/2}$. The gradient of $\coth d$ is $-1/\sinh^2d$ times this vector, which is $-(1-|\xi|^2)^2(1-|\beta|^2)(\xi-\beta)/Q^{3/2}$.
+\end{proof}
+
+The field $\mathcal E$ makes sense outside the ball too. In homogeneous coordinates $P\in\mathbb C^4$ we put
+\[
+ L_i(P)=\langle P,u_i\rangle^2-\langle P,P\rangle\langle u_i,u_i\rangle .
+\]
+
+\begin{defn}
+A complex equilibrium in hyperbolic space is a point $[P]$ of the projective space $\mathbb P^3$, with numbers $r_i$ such that $r_i^2=L_i(P)\ne0$ and
+\[
+ \sum_i\mu_i\frac{u_i}{r_i^3}\in\mathbb C\,P,
+\]
+modulo replacing $P$ by $\lambda P$ and the $r_i$ by $\pm\lambda r_i$, with $\lambda\ne0$ and the same sign for all $i$.
+\end{defn}
+
+For $P=(1,\xi)$ the last condition is $\mathcal E(\xi)=0$, with the choice of the square roots given by the $r_i$. Observe that $\mu_i=q_i\langle u_i,u_i\rangle$, so that the definition does not depend on the normalization of the vectors $u_i$, up to signs, and that it is invariant under the Lorentz group.
+
+\begin{thm}\label{hypcount}
+For given nonzero charges and generic velocities there are exactly
+\[
+ Z_N=2^{N-2}(N-1)\big(9(N-2)^2+4\big)
+\]
+complex equilibria in hyperbolic space. They are simple, and satisfy $P_0\ne0$ and $\langle P,P\rangle\ne0$.
+\end{thm}
+
+\begin{proof}
+We follow the method of \cite{FL,GL}. Consider the points $([P],[y])$ of $\mathbb P^3\times\mathbb P^{N-1}$ with
+\[
+ y_1^2L_1(P)=\ldots=y_N^2L_N(P),\qquad\sum_iw_iu_i\in\mathbb C\,P,\qquad w_i=\mu_iy_i^3,
+\]
+and call $\gamma$ the common value in the first condition. The solutions with $\gamma\ne0$ are the complex equilibria, by $r_i=\gamma^{1/2}/y_i$. We can assume that the $u_i$ are generic vectors of $\mathbb C^4$ with $\langle u_i,u_i\rangle=1$.
+
+\emph{Solutions with $\gamma=0$.} Let $I$ be the set of $i$ with $y_i\ne0$, so that $L_i(P)=0$ for $i\in I$. If $I=\{i\}$ then $P=u_i$ and $y=e_i$, a vector of the standard basis. These $N$ points are solutions. We show that there are no others. Let $I'\subset I$ have $\min(|I|,4)\ge2$ elements. If $\langle P,P\rangle=0$ then $\langle P,u_i\rangle=0$ for $i\in I'$. Otherwise we normalize $\langle P,P\rangle=1$, and then $\langle P,u_i\rangle=\varepsilon_i$ with $\varepsilon_i=\pm1$. In both cases $P$ is in the span of the $u_i$ with $i\in I'$, trivially for $|I'|=4$, and for $|I|\le3$ because $\sum_Iw_iu_i\ne0$. The Gram matrix $G$ of these $u_i$ is invertible. So in the first case $P=0$, which is excluded. In the second case $1=\langle P,P\rangle=\varepsilon^tG^{-1}\varepsilon$. This fails for $G=1$, where the right side is $|I'|$, so it fails for generic $u_i$.
+
+\emph{Solutions with $\gamma\ne0$ and $\langle P,P\rangle=0$.} Here $L_i=\langle P,u_i\rangle^2$. So the condition is that $\sum_i\pm f(u_i)$ vanishes modulo $P$, with $f(u)=q\langle u,u\rangle u/\langle P,u\rangle^3$. Write $u=\alpha P+\beta P'+v$ with $\langle P',P'\rangle=0$, $\langle P,P'\rangle=1$ and $v$ orthogonal to both. At $\beta=1$ we have $f(u)=q(2\alpha+\langle v,v\rangle)(P'+v)$ modulo $P$. The derivatives in $\alpha$ and $v$ span the quotient $\mathbb C^4/\mathbb CP$. So for each of the null directions, which form a surface, we have $3$ independent conditions on the $u_i$, and generic $u_i$ satisfy none of them.
+
+\emph{Simplicity.} Let $\gamma\ne0$ and $\langle P,P\rangle=1$. There is an $i$ with $\langle P,u_i\rangle\ne0$. Otherwise the relation $\sum_iw_iu_i=c\,P$ gives $c=0$ by pairing with $P$, so that the $u_i$ are linearly dependent and orthogonal to $P$, which is impossible for generic $u_i$. By a Lorentz transformation we can assume $P=(1,0)$, and by homogeneity $u_i=(1,p)$. Then $L_i(P)=p\cdot p$, and the term of the index $i$ is $q_i\varphi(p)$ with
+\[
+ \varphi(p)=\frac{(1-p\cdot p)\,p}{(p\cdot p)^{3/2}}.
+\]
+Its derivative is $(1-s^2)/s^3$ on the orthogonal of $p$ and $-2/s^3$ on the line of $p$, where $s^2=p\cdot p\ne0$. We have $1-s^2=\langle u_i,u_i\rangle\ne0$, so it is invertible. Thus the equilibria for all the choices of the velocities form a manifold of the dimension of the space of the velocities, and for generic velocities they are simple, by generic smoothness. They are finite in number.
+
+\emph{The count.} Near the point $(u_i,e_i)$ the first conditions become $y_j^2L_j=L_i$ with $L_j(u_i)\ne0$, and $L_i$ is of order $6$ in the $y_j$ with $j\ne i$, by the second condition. So this point has multiplicity $2^{N-1}$. The first conditions are $N-1$ equations of bidegree $(2,2)$, and the second one is the vanishing of a section of $\mathcal Q\otimes\mathcal O(0,3)$, with $\mathcal Q$ the quotient of the trivial bundle of rank $4$ by the tautological line. As in \cite{FL}, the number of solutions with multiplicities is
+\[
+ 2^{N-1}\sum_{k=0}^33^k\binom{N-1}k,
+\]
+and subtracting $N2^{N-1}$ gives $Z_N$. Finally, a Lorentz transformation applied to the $u_i$ transforms the solutions in the same way, so $P_0\ne0$ at all of them for generic velocities.
+\end{proof}
+
+This explains the difference between the numbers for moving charges and for charges at rest. The number $Z_N$ is the number of equilibria in a space of constant negative curvature, and the number at rest is that of the flat space. Slow velocities are close to each other in hyperbolic space, and when the curvature becomes negligible the additional zeros go to infinity. The same algebra applies to the sphere $S^3$ with the potential $\cot(distance)$, since the $2$ problems have the same complex form. There $Z_N$ is the number of complex equilibria modulo the antipodal map.
+
+We now look at the real equilibria. At a point of the unit sphere $S^2$ the field $\mathcal E$ is related to the function
+\[
+ f(\omega)=\sum_iq_i\frac{1-|\beta_i|^2}{(1-\omega\cdot\beta_i)^2},\qquad\omega\in S^2 .
+\]
+This is the density of the flux of the electric field through the light cone $|x|=t$, for charges leaving the origin at the time $0$, or for any charges at late times.
+
+\begin{thm}\label{index}
+We have $\mathcal E(\omega)=f(\omega)\,\omega-\frac12\nabla f(\omega)$ on $S^2$. Suppose that the velocities are distinct, that $0$ is a regular value of $f$, and that the zeros of $\mathcal E$ in the open unit ball are nondegenerate. Then $\mathcal E$ has no zeros on $S^2$, and the sum of the indices of $\mathcal E$ at its zeros in the ball is
+\[
+ 1-\chi(\{f<0\})-\mu+\nu
+\]
+where $\mu$ and $\nu$ are the numbers of positive and negative charges, and $\chi$ is the Euler characteristic.
+\end{thm}
+
+\begin{proof}
+For $|\omega|=1$ the identity in the proof of Proposition \ref{klein} gives $Q_i(\omega-\beta_i)=(1-\omega\cdot\beta_i)^2$. So $\mathcal E(\omega)=\sum_i\mu_i(\omega-\beta_i)(1-\omega\cdot\beta_i)^{-3}$, whose scalar product with $\omega$ is $f(\omega)$. Its tangential part is minus the tangential part of $\sum_i\mu_i\beta_i(1-\omega\cdot\beta_i)^{-3}$, which is $\frac12\nabla f$. This proves the first assertion, and a zero on $S^2$ is a point with $f=0$ and $\nabla f=0$.
+
+The degree of $\mathcal E$ on $S^2$ is computed by the formula of Morse \cite{Mo} for vector fields on the ball. It is $1$ minus the index of the tangential part on the region where the field points inwards, which is $\{f<0\}$. There the tangential part is $-\frac12\nabla f$, it points into the region at its boundary, and its index is $\chi(\{f<0\})$. The degree of $\mathcal E$ on a small sphere about a positive charge is $1$, and about a negative charge it is $-1$. The sum of the indices is the difference.
+\end{proof}
+
+\begin{figure}[ht]\centering\begin{tikzpicture}[scale=1]
+\begin{scope}[xshift=0cm]\draw[thick,blue] (0,0) circle (2.1);
+\draw[dashed] (-1.3,-0.73)--(1.47,-0.53)--(0.11,1.43)--cycle;
+\fill[blue] (-1.3,-0.73) circle (2.6pt) node[below] {$+$};
+\fill[blue] (1.47,-0.53) circle (2.6pt) node[below] {$+$};
+\fill[blue] (0.11,1.43) circle (2.6pt) node[right] {$+$};
+\fill[magenta] (-0.46,0.19) circle (2.6pt);
+\fill[magenta] (0.72,0.32) circle (2.6pt);
+\node at (0,-2.5500000000000003) {\small $1,1,1$};\end{scope}
+\begin{scope}[xshift=5.1cm]\draw[thick,blue] (0,0) circle (2.1);
+\draw[brown,line width=3pt] (53.75:2.1) arc (53.75:126.5:2.1);
+\draw[dashed] (-1.3,-0.73)--(1.47,-0.53)--(0.11,1.43)--cycle;
+\fill[blue] (-1.3,-0.73) circle (2.6pt) node[below] {$+$};
+\fill[blue] (1.47,-0.53) circle (2.6pt) node[below] {$+$};
+\fill[blue] (0.11,1.43) circle (2.6pt) node[right] {$-$};
+\fill[magenta] (0.06,-0.72) circle (2.6pt);
+\fill[magenta] (-0.02,2.73) circle (2.6pt);
+\node at (0,-2.5500000000000003) {\small $1,\frac65,-\frac7{20}$};\end{scope}
+\begin{scope}[xshift=10.2cm]\draw[thick,blue] (0,0) circle (2.1);
+\draw[brown,line width=3pt] (34:2.1) arc (34:146:2.1);
+\draw[dashed] (-1.3,-0.73)--(1.47,-0.53)--(0.11,1.43)--cycle;
+\fill[blue] (-1.3,-0.73) circle (2.6pt) node[below] {$+$};
+\fill[blue] (1.47,-0.53) circle (2.6pt) node[below] {$+$};
+\fill[blue] (0.11,1.43) circle (2.6pt) node[right] {$-$};
+\fill[magenta] (0.14,-0.86) circle (2.6pt);
+\fill[magenta] (-0.04,4.51) circle (2.6pt);
+\node at (0,-2.5500000000000003) {\small $1,1,-1$};\end{scope}
+\end{tikzpicture}\caption{Equilibria (magenta) of $3$ charges in the hyperbolic plane, which are the limiting velocities for charges moving in a plane. The circle is the speed of light, and the brown arcs are the directions of negative flux. When these appear, equilibria outrun the light cone.}\label{fig3}\end{figure}
+
+For charges of one sign we obtain the following statement, which is the analogue of the theorem of Morse and Kiang for charges at rest.
+
+\begin{cor}\label{onesign}
+If all the charges have the same sign, then all the real zeros of $\mathcal E$ are in the convex hull of the velocities $\beta_i$. If the velocities are distinct and the zeros are nondegenerate, there are at least $N-1$ of them.
+\end{cor}
+
+\begin{proof}
+For real $\xi$ we have $\mathcal E(\xi)=\sum_ic_i(\xi-\beta_i)$ with numbers $c_i$ of the same sign, which gives the first assertion. For positive charges $f>0$, so the indices, which are $\pm1$, have the sum $1-N$.
+\end{proof}
+
+With both signs present the flux can change sign, and equilibria can be outside the ball. For $2$ charges we can say exactly when.
+
+\begin{prop}\label{doppler}
+Let $q>0$ and $-q'<0$ be $2$ charges with $q>q'$, with relative velocity $v$. The field $\mathcal E$ has exactly one real zero, on the line of the $2$ velocities or at infinity on this line. It is in the open unit ball exactly when
+\[
+ \frac q{q'}>\frac{1+v}{1-v}
+\]
+and it is outside the closed ball when the opposite strict inequality holds.
+\end{prop}
+
+\begin{proof}
+By Lorentz invariance we can assume that the charge $-q'$ is at rest, and that the velocity of $q$ is $ve$ with $|e|=1$. At a zero the $2$ vectors $\xi-\beta_i$ are parallel, so $\xi=xe$, and we have $Q_i(\xi-\beta_i)=|\xi-\beta_i|^2$ on this line. The equation is
+\[
+ \frac{q(1-v^2)}{(x-v)^2}=\frac{q'}{x^2}
+\]
+with $x-v$ and $x$ of the same sign. So $x=v/(1-s)$ with $s=(q(1-v^2)/q')^{1/2}$, and $s=1$ corresponds to the point at infinity. For $s>1$ we have $|x|<1$ exactly when $s>1+v$, which is the inequality in the statement. For $s<1$ this inequality fails, and $s>(1-v^2)^{1/2}>1-v$ gives $x>1$. The case $|x|=1$ corresponds to the equality.
+\end{proof}
+
+The number $((1+v)/(1-v))^{1/2}$ is the Doppler factor. So in the long run this equilibrium stays behind the light cone only if the charges are sufficiently unbalanced.
+
+Here is what happens for any number of charges. The points outside the closed ball, including those at infinity, are the $[P]$ with $\langle P,P\rangle<0$. We write them as
+\[
+ P=\frac{(s,n)}{(1-s^2)^{1/2}},\qquad n\in S^2,\qquad-1<s<1,
+\]
+up to $(s,n)\to(-s,-n)$, with $\xi=n/s$. The plane of $\mathbb P^3$ orthogonal to $P$ cuts the sphere $S^2$ along the boundary of the cap $\{n\cdot\omega<s\}$, and we let $\Phi(s,n)$ be the integral of $f$ over this cap.
+
+\begin{lem}\label{caps}
+The real zeros of $\mathcal E$ outside the closed unit ball, including those at infinity, are the critical points of $\Phi$. In other words, they correspond to the caps of $S^2$ for which the flux is stationary.
+\end{lem}
+
+\begin{proof}
+Put $U_i=u_i/(1-|\beta_i|^2)^{1/2}$ and $h_i=\langle P,U_i\rangle$. We claim that
+\[
+ \Phi=2\pi\sum_iq_i\Big(1+\frac{h_i}{(1+h_i^2)^{1/2}}\Big).
+\]
+Consider one charge. The Lorentz group acts on $S^2$, viewed as the set of the null directions $(1,\omega)$. It maps the measure $d\omega$ to the measures $(1-|\beta|^2)(1-\omega\cdot\beta)^{-2}d\omega$, and the cap is defined by $\langle P,(1,\omega)\rangle>0$. So we can assume that the charge is at rest. Then the integral is $q$ times the area $2\pi(1+s)$, and $h=s(1-s^2)^{-1/2}$ gives $h(1+h^2)^{-1/2}=s$.
+
+The derivative of $h(1+h^2)^{-1/2}$ is $(1+h^2)^{-3/2}$. So $P$ is a critical point of $\Phi$, on the surface $\langle P,P\rangle=-1$, exactly when $\sum_iq_i(1+h_i^2)^{-3/2}U_i$ is a multiple of $P$. Since $L_i(P)=(1-|\beta_i|^2)(1+h_i^2)$, this is the equation of the equilibria.
+\end{proof}
+
+This is a form of the law of Gauss on the celestial sphere. We obtain the following criterion.
+
+\begin{thm}\label{outside}
+Suppose that the velocities are distinct and that $0$ is a regular value of $f$. Then $\mathcal E$ has a real zero outside the closed unit ball, possibly at infinity, if and only if $f$ changes sign.
+\end{thm}
+
+\begin{proof}
+In the coordinates given by $n\cdot\omega$ and by the angle about $n$ the measure $d\omega$ is the product measure. So $\partial\Phi/\partial s$ is the integral of $f$ over the circle $n\cdot\omega=s$, with respect to the angle. If $f$ does not change sign then it has no zeros, because $0$ is a regular value. So this derivative is not $0$, and there are no critical points.
+
+If $f$ changes sign, we extend $\Phi$ by continuity to $s=-1$ and $s=1$, with the values $0$ and $4\pi\sum_iq_i$. If $\sum_iq_i\ge0$, a small cap about a point with $f<0$ has flux smaller than both values. Otherwise the complement of a small cap about a point with $f>0$ has this property. So the minimum of $\Phi$ is attained at a point with $-1<s<1$, which is critical.
+\end{proof}
+
+For generic data the zero is not at infinity, by Theorem \ref{hypcount}. The script \texttt{flux.py} computes all the complex equilibria in hyperbolic space for random charges, by continuation, and tests the formula of Theorem \ref{index} and the criterion of Theorem \ref{outside} on all the sign classes. For velocities uniform in the ball of radius $0.9$ it finds no failure in $400$ sign classes for $N=3$ and in $200$ sign classes for $N=4$.
+
+\section{The late times of the motion}
+
+We return to the charges with positions $a_i+t\beta_i$. When $t$ is large the field at $x=t\xi$ is $t^{-2}\mathcal E(\xi)$, up to an error of order $t^{-3}$, and we obtain the following result.
+
+\begin{thm}\label{late}
+Let the velocities be generic, and let the positions $a_i$ be arbitrary. There is $T>0$ such that for $t\in\mathbb C$ with $|t|>T$ there are exactly $Z_N$ complex zeros, all simple. They are given by convergent series
+\[
+ x_k(t)=t\xi_k+b_k+O(t^{-1}),\qquad k=1,\ldots,Z_N,
+\]
+in powers of $1/t$, where the $\xi_k$ are the complex equilibria in hyperbolic space. At these points $E_i=O(t^{-2})$ and $B=O(t^{-3})$. For real data and real $t$ with $|t|>T$, the zero $x_k(t)$ is real exactly when $\xi_k$ is real, and its sign class is that of $\xi_k$.
+\end{thm}
+
+\begin{proof}
+Put $h=1/t$ and $x=t\xi$. Since $z_i=t(\xi-\beta_i-ha_i)$, the zeros at the time $t$ correspond to the zeros of the field at the time $1$ of charges with the velocities $\beta_i$, situated at the points $\beta_i+ha_i$. This problem depends polynomially on $h$, and for $h=0$ it is that of Theorem \ref{hypcount}. There the solutions of the projective conditions are the $Z_N$ equilibria, which are simple, and $N$ points of multiplicity $2^{N-1}$. The latter persist with the same multiplicity, at the points $\beta_i+ha_i$, for $h$ small. By conservation of the number of solutions there are for $h$ small exactly $Z_N$ other solutions, one near each $\xi_k$, and they are analytic functions of $h$. This gives the series. The statement on $B$ follows from Lemma \ref{mag}.
+
+In the real case the zeros near a real $\xi_k$ are real, being equal to their conjugates, and the others are not real. We have $r_i^2=t^2(Q_i(\xi_k-\beta_i)+O(h))$. For $t>0$ the signs of the $r_i$ are those for $\xi_k$, and for $t<0$ they are all changed, which does not change the sign class.
+\end{proof}
+
+Thus the history begins and ends with the same equilibria. The initial positions are forgotten, and by (\ref{tensor}) and the theorem the whole electromagnetic field vanishes at the equilibria to leading order. So at late times the directions of the equilibria in spacetime are the same for all observers.
+
+For example, for charges of one sign all the equilibria are eventually slower than light, by Corollary \ref{onesign}. With both signs, by Proposition \ref{doppler}, an equilibrium can be faster than light forever. No signal moves with it. The numbers $b_k$ can be computed from the first derivative in $h$, and they depend linearly on the $a_i$.
+
+The approach also applies to charges which interact. Consider charges with given paths $a_i(t)$, not necessarily uniform, and with speeds at most $V<1$. We assume that there is no incoming radiation, so that the field is given by the retarded potentials.
+
+\begin{thm}\label{scatter}
+Assume that when $t\to\infty$
+\[
+ a_i(t)=t\beta_i+O(\log t),\qquad a_i'(t)=\beta_i+O(t^{-1}),\qquad a_i''(t)=O(t^{-2}),\qquad a_i'''(t)=O(t^{-3})
+\]
+with distinct velocities $\beta_i$. Then the field satisfies
+\[
+ t^2E(t,t\xi)=\mathcal E(\xi)+O\Big(\frac{\log t}t\Big)
+\]
+together with the first derivatives in $\xi$, uniformly on the compact subsets of the open unit ball which do not contain the $\beta_i$. If $\mathcal E$ has only nondegenerate zeros for $|\xi|\le\rho$, with $\rho<1$, and none with $|\xi|=\rho$, then for $t$ large the equilibria with $|x|\le\rho t$ are in bijection with them, and $x(t)=t\xi+O(\log t)$.
+\end{thm}
+
+\begin{proof}
+Let $|\xi|\le\rho$. The signal received at $(t,t\xi)$ left the charge $i$ at a time $t\sigma$ with $1-\sigma=|\xi-a_i(t\sigma)/t|$. Since the speeds are at most $V$ we have $1-\sigma\le\rho+V|\sigma|+O(1/t)$, so $\sigma\ge(1-\rho)/(1+V)-O(1/t)$. Therefore the functions $a_i(t\sigma)/t$ of $\sigma$ are at distance $O(\log t/t)$ from $\sigma\beta_i$, and their first $2$ derivatives are at distance $O(1/t)$ from those of $\sigma\beta_i$. The equation for $\sigma$ has a unique solution, because $V<1$, and by the implicit function theorem $\sigma$, as a function of $\xi$, converges with its first derivatives to its value for uniform motion, with error $O(\log t/t)$.
+
+By the formula of Li\'enard and Wiechert, with $R=t(1-\sigma)$, $n=(\xi-a_i(t\sigma)/t)/(1-\sigma)$ and $v=a_i'(t\sigma)$, the field of the charge $i$ is
+\[
+ E_i=q_i\frac{(1-|v|^2)(n-v)}{(1-n\cdot v)^3R^2}+q_i\frac{n\times((n-v)\times a_i''(t\sigma))}{(1-n\cdot v)^3R}.
+\]
+After multiplication by $t^2$ the first term is a smooth function of $\sigma$, $\xi$, $a_i(t\sigma)/t$ and $v$, and it converges as stated to the term of $\mathcal E$. The second term is $O(1/t)$, and so are its derivatives in $\xi$, which contain at most $t\,a_i'''(t\sigma)$. This proves the first assertion.
+
+Near the charge $i$ put $d=|\xi-a_i(t)/t|$, which is comparable to $1-\sigma$. The first term of $t^2E_i$ is at least $C^{-1}d^{-2}$ and the second one is $O(1/(td))$, while the fields of the other charges are bounded after multiplication by $t^2$. So there are no equilibria with $|\xi-\beta_i|\le\delta$, for some $\delta>0$ and $t$ large. On the rest of the ball of radius $\rho$ we have convergence with the first derivatives, and nondegenerate zeros persist, with a displacement of the order of the error.
+\end{proof}
+
+The assumptions are natural. For particles which interact by the Coulomb law and fly apart with distinct velocities we have $a_i(t)=t\beta_i+c_i\log t+b_i+O(\log t/t)$, and this can be differentiated. This goes back to Chazy \cite{Cha}, and see \cite{DMMY} for a modern treatment. The same expansions are used in the relativistic setting, see \cite{BL,CFN}. We can then find the logarithms of the equilibria.
+
+\begin{thm}\label{drift}
+Suppose in addition that $a_i(t)=t\beta_i+c_i\log t+O(1)$. Let $\mathcal E_i$ be the terms of $\mathcal E$, let $J_i$ be the derivative of $\mathcal E_i$ at a nondegenerate zero $\xi$ in the open unit ball, and put $J=\sum_iJ_i$. Then the corresponding equilibrium is
+\[
+ x(t)=t\xi+J^{-1}\Big(\sum_iJ_ic_i\Big)\log t+O(1)
+\]
+and the magnetic field at this point is $-t^{-3}\log t\,\sum_ic_i\times\mathcal E_i(\xi)+O(t^{-3})$.
+\end{thm}
+
+\begin{proof}
+The signal of the charge $i$ was sent at the time $t\sigma$, with $\sigma$ bounded from below, and $\log(t\sigma)=\log t+O(1)$. So near $(t,t\xi)$ the fields of this charge are those of the uniform motion $c_i\log t+t'\beta_i$ in the variable $t'$, up to relative errors $O(1/t)$. In particular
+\[
+ t^2E_i(t,t\eta)=\mathcal E_i\Big(\eta-\frac{c_i\log t}t\Big)+O\Big(\frac1t\Big)
+\]
+for $\eta$ close to $\xi$. At a zero, the expansion at first order gives $J(\eta-\xi)=\sum_iJ_ic_i\log t/t+O(1/t)$, which is the first assertion. For the uniform motions we have $t\beta_i\times E_i=(x-c_i\log t)\times E_i$ as in Lemma \ref{mag}. The sum of their electric fields at $x(t)$ is $O(t^{-3})$, so that $tB=-\log t\sum_ic_i\times E_i+O(t^{-2})$, and this gives the second assertion.
+\end{proof}
+
+In the Coulomb case $-c_i$ is the acceleration of the particle $i$ when the particles are at the points $\beta_i$. The script \texttt{scattering.py} takes $4$ charges of the same sign, starting at rest and repelling each other by the Coulomb law, with final speeds between $0.22$ and $0.38$. The retarded field of the resulting paths is computed numerically, including the acceleration terms. There are $3$ equilibria $\xi_k$ in hyperbolic space. We compute the vectors $y_k(t)=x_k(t)-t\xi_k$ for $t=10^2,10^3,10^4,10^5$, and we compare $(y_k(10t)-y_k(t))/\log10$ with the coefficient of the logarithm in Theorem \ref{drift}. Here are the length of this coefficient and the relative errors.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+&coefficient&$t=10^2$&$t=10^3$&$t=10^4$\\
+\hline
+$k=1$&$0.151$&$1.035$&$0.191$&$0.027$\\
+\hline
+$k=2$&$0.344$&$0.020$&$0.004$&$0.0007$\\
+\hline
+$k=3$&$0.352$&$0.067$&$0.009$&$0.001$\\
+\hline
+\end{tabular}
+\end{center}
+So the logarithm is really there. The equilibria follow the drift of the charges.
+
+\section{The zeros as an algebraic curve}
+
+We now consider all the times together, including $t=\infty$. The space of the pairs $(t,x)$ is compactified as follows. Let $\mathcal W$ be the set of the $(h,\tau,k,X)$, with $(h,\tau)\in\mathbb C^2-\{0\}$ and $(k,X)\in\mathbb C\times\mathbb C^3-\{0\}$, modulo
+\[
+ (h,\tau,k,X)\sim(\lambda h,\lambda\tau,\lambda^{-1}k,X)\sim(h,\tau,\mu k,\mu X).
+\]
+It is a bundle over the line $\mathbb P^1$ of the times $t=\tau/h$, with fiber the projective space of the $[k:X]$. The spacetime point $(t,x)$ is $(1,t,1,x)$, and for $k=0$ the point is at infinity in space. The numbers $kh,k\tau,X$ are well defined up to a common factor, and $\mathcal W$ is the blowup of $\mathbb P^4$ along the plane $kh=k\tau=0$.
+
+The charge $i$ is at $X=kp_i$ with $p_i=ha_i+\tau\beta_i$. Put $L_i=Q_i(X-kp_i)$, and consider in $\mathcal W\times\mathbb P^{N-1}$ the set $\mathcal Z$ of the solutions of
+\begin{equation}\label{system}
+ y_1^2L_1=\ldots=y_N^2L_N,\qquad(s,B)\in\mathbb C\,(k,X),\qquad(s,B)=\sum_iw_i(1,p_i),\qquad w_i=\mu_iy_i^3.
+\end{equation}
+Let $\gamma$ be the common value in the first condition. As before, the solutions with $\gamma\ne0$, $h=1$ and $k=1$ are the complex zeros at the time $\tau$, by $r_i=\gamma^{1/2}/y_i$. The paths of the charges $\Lambda_i=\{X=kp_i,\,y=e_i\}$ are also contained in $\mathcal Z$.
+
+\begin{defn}
+The history $\Gamma$ is the closure in $\mathcal W\times\mathbb P^{N-1}$ of the solutions of (\ref{system}) with $\gamma\ne0$.
+\end{defn}
+
+For $N=2$ everything can be done by hand. The zeros are on the line of the $2$ charges, at $x=a_1(t)+\theta v$ with $v=a_2(t)-a_1(t)$, and the equation is
+\[
+ \Big(\frac\theta{1-\theta}\Big)^4=\Big(\frac{\mu_1}{\mu_2}\Big)^2\Big(\frac{Q_2(v)}{Q_1(v)}\Big)^3 .
+\]
+There are $4$ zeros, which never meet, except in the charges, at the $4$ times when $Q_1(v)=0$ or $Q_2(v)=0$. There are $6$ times when $\theta=\infty$. The curve is irreducible, since $Q_2(v)/Q_1(v)$ is not a square. We assume from now on that $N\ge3$, and that the charges, the positions and the velocities are generic.
+
+\begin{lem}\label{irred}
+For given charges and velocities, the $N$ positions $p_i\in\mathbb C^3$ together with a complex zero form a smooth irreducible variety $\mathcal I$ of dimension $3N$.
+\end{lem}
+
+\begin{proof}
+We use the forces as variables, as in \cite{CFL,GL}. For $f_i=\mu_iz_i/r_i^3$ we have
+\[
+ \sum_if_i=0,\qquad r_i^4=\frac{\mu_i^2}{Q_i(f_i)},\qquad p_i=x-\frac{r_i^3}{\mu_i}f_i,
+\]
+and these relations are reversible. So, before the identification of the common sign of the $r_i$, the variety is the product of $\mathbb C^3$, with coordinate $x$, by a cover of degree $4^N$ of the set of the $(f_i)$ with $\sum_if_i=0$ and $Q_i(f_i)\ne0$ for all $i$. This set is smooth and connected. For each $i$ there is a point with $f_i\ne0$, $Q_i(f_i)=0$ and $Q_j(f_j)\ne0$ for $j\ne i$, since $N\ge3$. A small loop about the hypersurface at this point multiplies $r_i$ by a primitive fourth root of $1$ and fixes the other $r_j$. So the cover is connected.
+\end{proof}
+
+By Section 1 the zeros are simple for generic positions. So the determinant of $\partial E/\partial x$ is not identically zero on $\mathcal I$, and it vanishes on a hypersurface $\mathcal R\subset\mathcal I$, of dimension $3N-1$. We next look at the solutions with $k=0$ and with $\gamma=0$.
+
+\begin{lem}\label{infinity}
+The solutions with $k=0$ are finite in number, at finite times, with $\gamma\ne0$. At these points the conditions (\ref{system}) at fixed time are nondegenerate, so that $\mathcal Z$ is there a smooth curve with $t$ as local parameter.
+\end{lem}
+
+\begin{proof}
+For $t=\infty$ there are none, by Theorem \ref{hypcount}. Let $h=1$ and $k=0$. Then $L_i=Q_i(X)$, $s=0$ and $B=bX$. If $\gamma=0$, let $I$ be the set of $i$ with $y_i\ne0$. It has at most $2$ elements, since $3$ of the conics $Q_i(X)=0$ have no common point, and it does not have one element since $s=0$. For $I=\{i,j\}$ the vector $X$ is proportional to $p_i-p_j$, so $Q_i(p_i-p_j)=Q_j(p_i-p_j)=0$. These are $2$ equations for $t$, which have no common solution for generic data.
+
+So $\gamma\ne0$, and we normalize $\gamma=1$. The set of the $(X,y)$ with $y_i^2Q_i(X)=1$ and $s=0$, modulo a common factor of $X$ and of the $y_i^{-1}$, has dimension $1$, see \cite{FL}, and does not depend on the positions. For given $(X,y,t)$ the condition $B\in\mathbb CX$ defines a linear space of codimension $2$ in the space of the positions, the $w_i$ being nonzero. By counting dimensions, there are finitely many solutions for generic positions.
+
+Consider now a variation $(\delta k,\delta X)$ at fixed time, with $\delta X$ modulo $X$. The conditions are violated by $(\delta s-b\,\delta k,\ \delta B-b\,\delta X)$, with the second entry modulo $X$. We compute this for the special positions $p_i=\lambda_iX$, with $\sum_iw_i\lambda_i=b\ne0$. Since $\delta L_i=2M_iX\cdot\delta X-2\lambda_iL_i\,\delta k$, and $w_i$ is a multiple of $L_i^{-3/2}$, we obtain $\delta w_i=3\lambda_iw_i\,\delta k+l_i(\delta X)$, with $l_i$ linear. So $\delta s-b\,\delta k=2b\,\delta k+l(\delta X)$, and $\delta B$ is $0$ modulo $X$. The determinant of the linear map is $2b\cdot b^2\ne0$. Thus for each $(X,y,t)$ the determinant is a nonzero polynomial on the linear space of the positions, and the positions for which it vanishes at some solution form a set of smaller dimension.
+\end{proof}
+
+At a solution with $\gamma=0$ which is not on a path $\Lambda_i$, several distances vanish at the same time. These points are special for the history, and we need to know all of them.
+
+\begin{lem}\label{special}
+The solutions with $\gamma=0$ which are not on the $\Lambda_i$ are at finite times and with $k\ne0$, and they are the following ones, where $I$ is the set of $i$ with $y_i\ne0$.
+\begin{enumerate}
+\item For each $I$ with $3$ elements, $216$ solutions. There are $24$ points $(t,x)$, with $x$ in the plane of the $3$ charges of $I$ and on their $3$ light cones, and $9$ choices of $y$ for each of them.
+\item For each $I$ with $4$ elements, $432$ solutions. There are $16$ points $(t,x)$, the common points of the $4$ light cones, and $27$ choices of $y$ for each of them.
+\end{enumerate}
+At these points the $L_i$ with $i\in I$ have independent differentials, on the family of the planes of the $3$ charges in the first case, and on spacetime in the second. Moreover $L_j\ne0$ for $j\notin I$.
+\end{lem}
+
+\begin{proof}
+At $t=\infty$ there are none by Theorem \ref{hypcount}, and there are none with $k=0$ by the previous lemma. Let $h=k=1$. We have $L_i=0$ for $i\in I$, and $\sum_Iw_iz_i=0$ with all the $w_i\ne0$. By counting dimensions $5$ of the $L_i$ do not vanish together, so $|I|\le4$. For $|I|=2$ the point is on the line of $2$ charges, $z_i$ and $z_j$ are nonzero multiples of $p_i-p_j$, and $Q_i(p_i-p_j)=Q_j(p_i-p_j)=0$, which is impossible as above.
+
+(1) Let $|I|=3$. At all times the $3$ charges are not on a line. So $x=\sum_Iw_ip_i/s$, with $s=\sum_Iw_i\ne0$, and the point is determined by $t$ and $[w]\in\mathbb P^2$. The equations are $Q_i(\sum_jw_j(p_j-p_i))=0$ for $i\in I$. They have bidegree $(2,2)$ in $([w],t)$, and the number of solutions is
+\[
+ \int(2H+2T)^3=24
+\]
+with $H$ and $T$ the classes of $\mathbb P^2$ and $\mathbb P^1$. A solution with some $w_i=0$ would give again $2$ equations of the form $Q_j(p_j-p_l)=0$ at the same time, so it does not exist. We show that the solutions are simple. When we vary the positions the vectors $z_i$ vary arbitrarily, subject to $\sum_Iw_i\delta z_i=0$, because $s\ne0$. The $L_i$ vary by $2M_iz_i\cdot\delta z_i$. If these $3$ numbers were dependent, all the $M_iz_i$ would be multiples of the same vector $\eta$, and then $0=Q_i(z_i)$ would give $\eta\cdot M_i^{-1}\eta=0$ for the $3$ values of $i$, which is impossible for generic velocities. So the solutions for all the positions form a manifold, and for generic positions they are simple. Finally the ratios $w_i/w_j$ are given, and $y$ is determined up to $3^2$ choices of cube roots.
+
+(2) Let $|I|=4$. The $4$ equations $L_i=0$ on $\mathcal W$ have the solutions of the statement only, and $L_i$ is a section of the square of the line bundle of $X$, so that their number is $2^4=16$ with multiplicities. Each differential of $L_i$ in the position $a_i$ is $-2M_iz_i\ne0$, so for generic positions the solutions are simple. The $4$ charges are not in a plane at these times, so $\sum_Iw_iz_i=0$ determines $[w]$, and the $w_i$ are nonzero. There are $3^3$ choices for $y$.
+
+The last assertion is clear, since these points do not depend on the position of $j$.
+\end{proof}
+
+We can now describe the curve. By components we mean irreducible components.
+
+\begin{prop}\label{structure}
+The set $\mathcal Z$ is the union of $\Gamma$ and of the $N$ paths $\Lambda_i$, and all of its components have dimension $1$. The multiplicity of $\Gamma$ is $1$, and that of $\Lambda_i$ is $2^{N-1}$. The curve $\Gamma$ is smooth at the points with $\gamma\ne0$. No component of $\Gamma$ is contained in a fiber of $t$, and the degree of $t$ on $\Gamma$ is $Z_N$. At $t=\infty$ the map $t$ is unramified on $\Gamma$.
+\end{prop}
+
+\begin{proof}
+The fiber at $t=\infty$ consists of $Z_N$ simple points and of $N$ points of multiplicity $2^{N-1}$, by Theorem \ref{hypcount}. This gives the last assertion, and the degree, once we know the dimensions. The set $\mathcal Z$ is defined locally by $N+2$ equations in dimension $N+3$, so all of its components have dimension at least $1$. A component of dimension at least $2$, or one contained in a fiber, would give a time $t$ at which the zeros of the charges at the points $p_i=a_i+t\beta_i$ are not isolated. Indeed the solutions with $k=0$, and those with $\gamma=0$ outside the $\Lambda_i$, are finite in number. The systems of positions with a nonisolated zero form a set $\mathcal B$, the image of a part of $\mathcal R$ with fibers of dimension at least $1$, so $\dim\mathcal B\le3N-2$. So for generic $(a_i)$ the line $(a_i+t\beta_i)$ avoids $\mathcal B$.
+
+The derivative of $E_i$ in $a_i$ is invertible at a complex zero, so by generic smoothness $\Gamma$ is smooth, of multiplicity $1$, at the points with $\gamma\ne0$ and $k\ne0$. At those with $k=0$ we use Lemma \ref{infinity}. At a general point of $\Lambda_i$ all the $L_j$ with $j\ne i$ are nonzero, and the multiplicity is computed as in the proof of Theorem \ref{hypcount}. The solutions of Lemma \ref{special} belong to components of dimension $1$, hence to $\Gamma$.
+\end{proof}
+
+So for general $t$ the points of $\Gamma$ are the $Z_N$ complex zeros at the time $t$. At finitely many other times some of the points are multiple, or at infinity in space, or have $\gamma=0$.
+
+The curve $\Gamma$ is in fact irreducible. The reason is that Theorem \ref{late} holds for all the initial positions, not only for the generic ones.
+
+\begin{thm}\label{connected}
+For generic data the history $\Gamma$ is irreducible. So for any $2$ complex zeros at the same general time there is a loop of the time in the complex plane which moves the first one to the second one.
+\end{thm}
+
+\begin{proof}
+Fix the charges, which can be arbitrary for the present argument, and generic velocities. Let $A=(\mathbb C^3)^N$ be the space of the positions, and let $U\subset A$ be the set of the positions with $Z_N$ simple zeros. Simple zeros persist under small changes, and $Z_N$ is the number for generic positions. So $U$ is open, it is the complement of an algebraic subset, and the zeros form a covering of $U$ of degree $Z_N$. This covering is connected by Lemma \ref{irred}. Let $\beta=(\beta_1,\ldots,\beta_N)$, and consider the projection $\pi:A\to B$ along the direction of $\beta$, with $B$ an affine space. By Theorem \ref{late} each line of $A$ with the direction $\beta$ meets $U$, because it contains the positions at late times.
+
+There is a hypersurface $C\subset B$ such that $E=U\cap\pi^{-1}(B-C)$ is a locally trivial fibration over $B-C$, whose fiber $F$ is a line without finitely many points. So we have an exact sequence $\pi_1(F)\to\pi_1(E)\to\pi_1(B-C)\to1$, and $\pi_1(E)\to\pi_1(U)$ is onto. Let $G$ be the image of $\pi_1(F)$ in $\pi_1(U)$. It is a normal subgroup, and $\pi_1(U)/G$ is a quotient of $\pi_1(B-C)$. The latter is generated by the conjugates of small loops about the general points of $C$, because $B$ is simply connected. Take such a point $b$, and a point of $U$ on the line $\pi^{-1}(b)$. Near this point of $U$ the small loop lifts to a loop in $E$ which is contractible in $U$. So the image of the small loop in $\pi_1(U)/G$ is trivial, and we obtain $G=\pi_1(U)$.
+
+Thus the covering remains connected over a general line with the direction $\beta$. This restriction is the set of the points of $\Gamma$ at the times when all the zeros are simple and finite, and $\Gamma$ has no components in the fibers of $t$. So $\Gamma$ is irreducible.
+\end{proof}
+
+It remains to compute some intersection numbers. Let $T$ be the class of $h$ and $H$ that of the coordinates of $X$ on $\mathcal W$. The class of $k$ is $H-T$, and
+\[
+ T^2=0,\qquad H^3T=1,\qquad H^4=1,
+\]
+the last equality because $k=X_1=X_2=X_3=0$ is impossible, so that $(H-T)H^3=0$. Let $Y$ be the hyperplane class of $\mathbb P^{N-1}$. Write $C_j=\binom{N-1}j$.
+
+\begin{lem}\label{numbers}
+We have $T\cdot\Gamma=Z_N$ and
+\[
+ \begin{split}
+ H\cdot\Gamma&=2^{N-1}(1-N+6C_1+27C_2+27C_3),\\
+ Y\cdot\Gamma&=2^{N-1}(C_1+6C_2+27C_3+27C_4),
+ \end{split}
+\]
+for the intersection numbers of $\Gamma$ with the divisors of the $3$ classes.
+\end{lem}
+
+\begin{proof}
+The first conditions in (\ref{system}) are $N-1$ equations of class $2H+2Y$. The second one is the vanishing of a section of $\mathcal Q\otimes\mathcal O(3Y)$, where $\mathcal Q$ is the quotient of $\mathcal O\oplus\mathcal O(T)^3$ by the line bundle $\mathcal O(T-H)$ generated by $(k,X)$. We have
+\[
+ c(\mathcal Q)=\frac{(1+T)^3}{1+T-H}=1+(H+2T)+(H^2+HT)+H^3 .
+\]
+All the components have the expected dimension, so the class of $\mathcal Z$ is
+\[
+ (2H+2Y)^{N-1}\big(H^3+3Y(H^2+HT)+9Y^2(H+2T)+27Y^3\big).
+\]
+Multiplying with $T,H,Y$ and taking the coefficients gives $2^{N-1}$ times $1+3C_1+9C_2+27C_3$, $1+6C_1+27C_2+27C_3$ and $C_1+6C_2+27C_3+27C_4$. We subtract the contributions of the $\Lambda_i$, with their multiplicities. On $\Lambda_i$ the function $k$ does not vanish and $y$ is constant, so $T\cdot\Lambda_i=H\cdot\Lambda_i=1$ and $Y\cdot\Lambda_i=0$.
+\end{proof}
+
+As a first application we count the visits to infinity. When the curve crosses $k=0$ at a real point, an equilibrium goes to infinity in one direction and comes back from the opposite one, in the same sign class.
+
+\begin{thm}\label{visits}
+For generic data the history of the zeros passes
+\[
+ I_N=3\cdot2^{N-1}(N-1)(3N-5)
+\]
+times through infinity in space, over the whole of complex time, counted with the multiplicity of the zeros of $k$ on $\Gamma$.
+\end{thm}
+
+\begin{proof}
+The number is $(H-T)\cdot\Gamma$, which is $2^{N-1}(3C_1+18C_2)$ by Lemma \ref{numbers}.
+\end{proof}
+
+For $N=2,3,4,5$ this gives $6$, $96$, $504$, $1920$. In \cite{FL} an equilibrium far from the charges was related to the small values of the total charge. For moving charges the total charge is replaced by the function $\sum_i\mu_iQ_i(X)^{-3/2}$ of the direction $X$, and there can be equilibria at infinity at certain times even when the charges are not balanced.
+
+\section{Counting the meetings of zeros}
+
+A point of $\Gamma$ at finite time, with $k\ne0$ and $\gamma\ne0$, will be called a meeting if $\partial E/\partial x$ is not invertible there. Its multiplicity is the order of vanishing of $\det(\partial E/\partial x)$ along the smooth curve $\Gamma$. This is also the order of vanishing of the differential of $t$ on $\Gamma$, so at a meeting of multiplicity $m$ there are $m+1$ zeros which come together. The generic case is $m=1$, with $2$ zeros which behave as the square roots of $t-t_0$.
+
+\begin{thm}\label{meetings}
+For generic data the number of meetings, with multiplicities, is
+\[
+ F_N=9\cdot2^{N-4}N(N-1)(N-2)(15N-29)
+\]
+for the whole of complex time and for all the distance sheets.
+\end{thm}
+
+The idea is as follows. Consider the derivative of the conditions (\ref{system}) at fixed time. Its determinant is a section of a line bundle on $\Gamma$, of known degree, which vanishes at the meetings. It also vanishes at the special points, where $\gamma=0$, and we have to compute the corresponding orders. We work on the normalization of $\Gamma$. By a branch at a point we mean a point of the normalization above it.
+
+\begin{lem}\label{orders}
+The curve $\Gamma$ passes through the following points with $\gamma=0$, and the determinant has the following orders of vanishing on each branch.
+\begin{enumerate}
+\item On the path of the charge $i$, at the $2$ times where $L_j=0$ for a given $j\ne i$. There are $2^{N-2}$ branches, on each of them $t-t_0$ vanishes at order $4$, and the determinant at order $3N-1$.
+\item At the points of Lemma \ref{special} with $|I|=3$ or $4$. If $m=N-|I|\ge1$ there are $2^{m-1}$ branches, on each of them $t-t_0$ vanishes at order $2$, and the determinant at order $m$. If $m=0$ there is one branch, $t$ is a local parameter, and the determinant does not vanish.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+(1) On the path of $i$ we have $y_i=1$, and the other solutions are isolated from it as long as all the $L_j$ with $j\ne i$ are nonzero. Consider a time $t_0$ with $Q_j(v)=0$, where $v=p_j-p_i$. For generic data this is a simple zero of $c(t)=Q_j(v)$, and the other numbers $L_l$ with $l\ne i,j$, and $Q_i(v)$, are nonzero. The second condition in (\ref{system}) gives, for $\xi=x-p_i$,
+\[
+ \xi=\frac1s\sum_{l\ne i}w_l(p_l-p_i)=\theta v+\eta,\qquad\theta=\frac{w_j}s,\qquad\eta=\frac1s\sum_{l\ne i,j}w_l(p_l-p_i).
+\]
+Write $Y=y_j$. On $\Gamma$ near our point the equations $y_l^2L_l=L_i=Q_i(\xi)$ show that $y_l=O(Y^3)$ for $l\ne i,j$. Indeed the maximum $m$ of these $|y_l|$ satisfies $m=O(|\xi|)=O(|Y|^3+m^3)$. Thus $\eta=O(Y^9)$ and
+\[
+ L_i=\kappa^2Y^6(1+O(Y^3)),\qquad\kappa^2=(\mu_j/\mu_i)^2Q_i(v)\ne0 .
+\]
+On the other hand $L_j=Q_j((\theta-1)v+\eta)=(1-\theta)^2c(t)+O(Y^9)$, since $Q_j$ is homogeneous. This is the reason for the exponent $4$. Indeed the equation $Y^2L_j=L_i$ gives $c(t)=\kappa^2Y^4(1+O(Y^3))$. Writing $y_l=Y^3\eta_l$, we have $\eta_l^2L_l=\kappa^2+O(Y^3)$. By the implicit function theorem, for each of the $2^{N-2}$ choices of the signs of the $\eta_l$ we obtain a solution which is analytic in $Y$, with $t-t_0$ of order $4$ in $Y$.
+
+For the determinant we eliminate $\xi$, and we have the functions $G_l=y_l^2L_l-L_i$ of the $y_l$ with $l\ne i$. For $l\ne j$ the entry $\partial G_l/\partial y_l$ is $2y_lL_l$ plus smaller terms, of order $3$. The entry $\partial G_j/\partial Y$ is
+\[
+ 2YL_j-\frac{\partial L_i}{\partial Y}+O(Y^8)=2\kappa^2Y^5-6\kappa^2Y^5+O(Y^8),
+\]
+of order $5$. The entries $\partial G_l/\partial Y$ are $O(Y^5)$, those of the form $\partial G_j/\partial y_l$ are $O(Y^8)$, and the other ones are $O(Y^9)$. So the determinant has the order of the product of the diagonal entries, which is $3(N-2)+5$.
+
+(2) We normalize $y_i=1$ for one $i\in I$. For $y_j=0$, $j\notin I$, we have the system of the charges of $I$ only, in the unknowns $x$, $t$ and $y_l$ with $l\in I-\{i\}$. By Lemma \ref{special} its solutions form near our point a smooth curve. On this curve the $y_l$ are functions of the point, the differentials of the $L_l$ are independent, and $L_l=\gamma y_l^{-2}$. So $\gamma$ is a local parameter, and $dt/d\gamma=\sum_{l\in I}c_ly_l^{-2}$, where the $c_l$ are the coefficients of $dt$ in terms of the $dL_l$, on spacetime or on the family of planes. They are not all $0$. The $c_l$ and $w_l$ do not depend on the charges, and $y_l^3=w_l/\mu_l$, so for generic charges $dt/d\gamma\ne0$. This proves the assertion for $m=0$.
+
+For $m\ge1$ the $y_j$ with $j\notin I$ enter this system only by their cubes. By the implicit function theorem, its solutions are functions of $t$ and of the $y_j^3$, and $\gamma=\lambda(t,(y_j^3))$ with $\partial\lambda/\partial t\ne0$. The remaining equations are $y_j^2L_j=\gamma$ with $L_j\ne0$. We put $\gamma=g^2$, and we obtain $y_j=\pm gL_j^{-1/2}$. For each choice of the $m$ signs this gives a solution which is analytic in $g$, with $t-t_0$ of order $2$, and the simultaneous change of the signs and of $g$ gives the same branch. In the determinant, the block of the system of $I$ is invertible, the derivatives of its equations in the $y_j$ are $O(g^2)$, and the block of the remaining equations is diagonal with the entries $2y_jL_j$, of order $1$, up to $O(g^2)$. So the order is $m$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{meetings}]
+Let $\mathcal F$ be the bundle of the conditions (\ref{system}), and let $\mathcal T$ be the bundle of the tangent vectors of $\mathcal W\times\mathbb P^{N-1}$ along the fibers of $t$. Both have rank $N+2$. The derivative of the conditions at fixed time is a map $\mathcal T\to\mathcal F$ on $\Gamma$, and its determinant is a section of a line bundle of degree $(c_1(\mathcal F)-c_1(\mathcal T))\cdot\Gamma$. It is not identically zero on any component, since $t$ is unramified at $t=\infty$. We have
+\[
+ c_1(\mathcal F)=(N-1)(2H+2Y)+(H+2T)+9Y,\qquad c_1(\mathcal T)=4H-T+NY,
+\]
+the second one because the homogeneous coordinates of the fibers have the classes $H-T,H,H,H$ and $Y$, the last one $N$ times. So the degree is
+\begin{equation}\label{degree}
+ (2N-5)\,H\cdot\Gamma+3\,T\cdot\Gamma+(N+7)\,Y\cdot\Gamma .
+\end{equation}
+The determinant does not vanish at $t=\infty$ and at the points with $k=0$. At the points with $k\ne0$ and $\gamma\ne0$ we can eliminate the $y_i$, and it vanishes as $\det(\partial E/\partial x)$. So $F_N$ is the degree (\ref{degree}) minus the contributions of Lemma \ref{orders}. The first part gives
+\[
+ 2N(N-1)\cdot2^{N-2}(3N-1).
+\]
+In the second part, the subsets with $3$ elements give $216\binom N3\cdot2^{N-4}(N-3)$, and those with $4$ elements give $432\binom N4\cdot2^{N-5}(N-4)$. These formulas hold also for $m=0$. With the numbers of Lemma \ref{numbers} the result is $F_N$.
+\end{proof}
+
+Since $\Gamma$ is irreducible, the count determines its topology. By the genus of $\Gamma$ we mean that of its normalization.
+
+\begin{thm}\label{genushist}
+For $N\ge5$ and generic data the genus of the history $\Gamma$ is
+\[
+ 1+2^{N-3}(N-1)(36N^3-153N^2+204N-80)
+\]
+and for $N=2,3,4$ it is $3$, $201$, $3445$.
+\end{thm}
+
+\begin{proof}
+Let $N\ge3$. The map $t$ on the normalization of $\Gamma$ has degree $Z_N$. Its ramification comes from the meetings, and from the branches in Lemma \ref{orders}. By the Riemann-Hurwitz formula
+\[
+ 2g-2+2Z_N=F_N+3N(N-1)2^{N-1}+216\binom N32^{N-4}+432\binom N42^{N-5},
+\]
+where the last term is absent for $N=4$, and the last $2$ terms are absent for $N=3$. For $N=2$ the ramification is only at the $4$ times with $Q_1(v)Q_2(v)=0$, where the $4$ zeros come together, and $2g-2=-8+4\cdot3=4$.
+\end{proof}
+
+There is a second way of doing the count, which provides a check. Let $\Delta(t)$ be the product of the squares of the determinants $\det(\partial E/\partial x)$ at the $Z_N$ zeros at the time $t$. This is a rational function of $t$, so the sum of its orders on $\mathbb P^1$ is $0$. The orders can be computed from the behavior of the $r_i$ found above. At a meeting of multiplicity $1$ the order is $2$. At $t=\infty$ we have $\partial E/\partial x$ of order $t^{-3}$ for each zero. When a zero goes to infinity its determinant is of order $|x|^{-12}$, namely $|x|^{-9}$ for the size of the field and $|x|^{-3}$ because the total charge vanishes in the limit. For a branch with $\gamma=0$ let $D$ be the determinant of the conditions (\ref{system}). With $y_i=1$ for some $i$, the elimination of the other $y_j$ gives $\prod_{j\ne i}(2\gamma/y_j)$ times the determinant of the derivative of $\gamma^{3/2}E$. So the order of $\det(\partial E/\partial x)^2$ is
+\[
+ 2\,{\rm ord}(D)+2\sum_{j\ne i}{\rm ord}(y_j)-(2N+7)\,{\rm ord}(\gamma)
+\]
+and the numbers on the right are in Lemma \ref{orders} and its proof. Here is the total contribution of each kind of points.
+\begin{center}
+\begin{tabular}{|l|c|c|}
+\hline
+points&number&order of $\Delta$ for each\\
+\hline
+meetings&$F_N$&$2$\\
+\hline
+zeros at infinity in space&$I_N$&$24$\\
+\hline
+zeros at $t=\infty$&$Z_N$&$18$\\
+\hline
+branches at the paths of the charges&$N(N-1)2^{N-1}$&$-54$\\
+\hline
+special points with $|I|=3$&$36N(N-1)(N-2)$&$-13\cdot2^{N-3}$\\
+\hline
+special points with $|I|=4$&$18N(N-1)(N-2)(N-3)$&$-15\cdot2^{N-4}$\\
+\hline
+\end{tabular}
+\end{center}
+Setting the sum equal to $0$ gives the same number $F_N$, for all $N$. Both computations are done with symbolic $N$ in the script \texttt{classes.py}.
+
+We record the consequences for real charges. In a real history an equilibrium can be born or die only at a meeting at a real time and at a real point, together with another one.
+
+\begin{thm}\label{births}
+For generic real data, let $n_\varepsilon(t)$ be the number of equilibria for the sign class $\varepsilon$ at the time $t$.
+\begin{enumerate}
+\item The limits of $n_\varepsilon(t)$ for $t\to\infty$ and $t\to-\infty$ are equal, to the number of equilibria in hyperbolic space of the charges $\varepsilon_iq_i$ placed at $\beta_i$, including those with $|\xi|>1$.
+\item In the history of each sign class there are as many births as deaths. The total number of births and deaths for all the sign classes is at most $F_N$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+The first assertion follows from Theorem \ref{late}. A real zero varies analytically with $t$ as long as it is simple. By Lemma \ref{special} and by the positivity of the $Q_i$, the points with $\gamma=0$ are not real at real times. At a visit to infinity the number of equilibria is the same just before and just after, by Lemma \ref{infinity}, and so is the sign class, because all the $r_i$ change their sign with $k$. So $n_\varepsilon(t)$ changes only at the meetings with $t$ and $x$ real, which gives the second assertion.
+\end{proof}
+
+\begin{figure}[ht]\centering\begin{tikzpicture}[scale=1]
+\draw[->,brown] (-6.6,0)--(6.8,0) node[right] {$t$};\draw[->,brown] (0,-4.8)--(0,4.8);
+\draw[brown] (-6.25,.06)--(-6.25,-.06) node[below] {\tiny $-5$};
+\draw[brown] (-5,.06)--(-5,-.06) node[below] {\tiny $-4$};
+\draw[brown] (-3.75,.06)--(-3.75,-.06) node[below] {\tiny $-3$};
+\draw[brown] (-2.5,.06)--(-2.5,-.06) node[below] {\tiny $-2$};
+\draw[brown] (-1.25,.06)--(-1.25,-.06) node[below] {\tiny $-1$};
+\draw[brown] (1.25,.06)--(1.25,-.06) node[below] {\tiny $1$};
+\draw[brown] (2.5,.06)--(2.5,-.06) node[below] {\tiny $2$};
+\draw[brown] (3.75,.06)--(3.75,-.06) node[below] {\tiny $3$};
+\draw[brown] (5,.06)--(5,-.06) node[below] {\tiny $4$};
+\draw[brown] (6.25,.06)--(6.25,-.06) node[below] {\tiny $5$};
+\foreach \p in {{-2.04,1.51},{-2.04,-1.51},{-4.82,-1.32},{-3.89,-3.12},{-4.82,1.32},{-4.25,4.25},{-4.25,-4.25},{-2.92,-2.68},{-2.92,2.68},{-0.41,3.01},{-3.89,3.77},{2.31,-0.49},{-0.41,-3.01},{-4.98,4.01},{-3.48,4.43},{-3.79,4.12},{0.3,-0.62},{-5.11,3.17},{-3.29,3.17},{-3.16,3.26},{-4.21,3.25},{-3.73,-0.5},{-3.19,-0.09},{-1.65,3.37},{2.31,0.49},{-3.88,3.81},{-2.07,4.31},{-0.66,-1},{-3.5,3.44},{-4.45,3.54},{-1.45,4.11},{-3.21,3.65},{-3.98,2.75},{-2.99,0.21},{-2.81,3.86},{-3.68,0.98},{-3.13,3.12},{-1.93,4.28},{-3.97,2.3},{-0.13,2.51},{-2.92,-0.01},{-2.05,4.26},{-3.49,3.92},{-3.73,0.5},{-0.66,1},{-3.02,0.19},{-2.04,4.15},{-3.4,2.65},{-3.05,3.68},{-3.86,3.71},{-1.91,3.85},{-3.21,-3.65},{-4.55,3.31},{-3.86,2.76},{-3.5,3.88},{-3.47,3.81},{-1.32,3.58},{-1.73,3.55},{-2.05,4.15},{-1.93,4.15},{-1.68,4.53},{-1.83,3.67},{-4.54,3.02},{-2.26,2.86},{-1.9,4.15},{-1.9,4.26},{-3.89,2.97},{-2.97,0.21},{-3.89,-2.97},{-1.39,3.5},{-2.11,4.3},{-2,3.74},{-1.87,4.35},{-3.37,2.67},{-4.05,2.7},{-1.71,3.66},{-3.6,3.18},{-3.09,4.09},{-3.39,2.33},{-0.82,3.23},{-2.38,4.34},{-3.41,2.83},{-1.62,3.03},{-2.65,2.42},{-2.57,4.21},{-2.33,3.07},{-3.06,-0.11},{-3.62,3.86},{-2.11,0.23},{-3.16,-2.19},{-1.26,2.36},{-1.91,3.66},{-3.68,-0.98},{-3.62,2.54},{-1.57,3.68},{-1.97,3.04},{-2.99,-0.04},{-2.24,2.71},{-2.98,0.23},{-3.89,3.12},{-2.75,3.53},{-2.16,2.55},{-2.31,2.93},{-3.71,2.31},{-1.82,3.52},{-2.44,3.22},{-3.67,3.38},{-2.9,2.35},{-2.11,-0.23},{-3.08,0.26},{-2.85,2.44},{-1.79,2.98},{-3.17,-3.64},{-2.1,2.95},{-3.45,2.15},{-3.31,2.84},{-3.06,0.11},{-2.28,0.08},{-1.53,1.23},{-3.95,3.6},{-3.17,3.64},{-3.08,3.43},{-2.82,-0.08},{-2,3.06},{-3.04,2.4},{-2.82,0.08},{-2.15,2.92},{-2.92,-0.01},{-4.21,3.15},{-1.63,3.75},{-2.98,-0.02},{-2.98,0.02},{-1.98,2.83},{-3.56,2.8},{-0.99,0.41},{-2.12,3.28},{-3.15,2.72},{-3.68,1.95},{-3.02,0.02},{-3.16,2.19},{-2.82,0.1},{-3.22,2.93},{-3.37,-2.67},{-3.02,-0.02},{-4.15,3.28},{-2.99,0.04},{-3.02,0.26},{-2.1,2.51},{-3.88,2.32},{-2.75,2.85},{-1.22,-0.58},{-3.89,-3.77},{-1.65,-3.37},{-2.92,0.01},{-2.08,1.04},{-3,0.29},{-0.13,-2.51},{-4.55,-3.31},{-3.29,-3.17},{-0.99,-0.41},{-3.04,-2.4},{-1.88,2.94},{-1.32,-0.99},{-2.09,3.48},{-2.28,-0.08},{-2.08,-1.04},{-2.57,2.92},{-3,1.95},{-2.84,1.3},{-2.44,-0.24},{-2.18,-0.6},{-2.98,0.25},{-2.4,0.23},{-2.97,0.19},{-1.32,-3.58},{-0.87,-2.5},{-0.82,-3.23},{-2.23,-1.42},{1.49,-0},{-0.87,2.5},{1.49,0},{-2.98,-0.23},{-3.78,0.85},{-2.84,-1.3},{-2.68,0.33},{-3.39,-2.33},{-2.23,1.42},{-3.13,-3.12},{-3.7,-1.37},{-3.36,2.95},{-2.67,-0.13},{-1.39,-3.5},{-2.65,-2.42},{-3.7,1.37},{-2.98,0.19},{-2.97,0.14},{-4.25,3.06},{-3.21,0.14},{-3.16,-3.26},{-1.58,1.25},{-3.98,-2.75},{-1.22,0.58},{-3.62,-2.54},{-3.21,-0.14},{-3.04,0.26},{-2.43,2.86},{-3.63,1.88},{-3.13,2.56},{-3.12,0.2},{-2.86,0.04},{-3.53,1.87},{-2.53,0.12},{-2.93,-0.21},{-2.67,0.13},{-2.96,-0.07},{-3.04,-0.26},{-3.88,-3.81},{-1.58,-1.25},{-3.5,-3.44},{-2.96,0.14},{-2.95,0.13},{-2.97,-0.21},{-2.93,0.21},{-2.97,-0.19},{-5.11,-3.17},{-3.56,-2.8},{-1.83,-3.67},{-2.98,0.2},{-1.73,-3.55},{-2.94,0.24},{-2.86,-0.04},{-2.98,-0.26},{-2.97,-0.2},{-2.98,0.19},{-1.93,-4.28},{-2.31,-2.93},{-3.12,-0.2},{-2.95,-0.15},{-2.24,-2.71},{-3.45,-2.15},{-2.25,2.75},{-3.79,-4.12},{-2.98,-0.2},{-2.4,-0.23},{-3.13,-2.56},{-2.98,0.17},{-2.97,-0.19},{-2.9,-2.35},{-2.68,-0.33},{-2.85,-2.44},{-3.9,0.45},{-2.95,-0.13},{-2.93,0.16},{-2.18,0.6},{-1.32,0.99},{-2.81,-3.86},{-2,-3.74},{-2.96,0.07},{-2.92,-0.18},{-2.99,-2.23},{-2.96,0.14},{-2.98,-0.25},{-2.52,-1.75},{-2.97,0.2},{-2.99,2.23},{-2.97,-0.15},{-3.11,1.7},{-2.98,0.19},{-2.98,-0.19},{-4.54,-3.02},{-3.05,-3.68},{-2.9,-0.04},{-2.99,0.19},{-2.97,-0.16},{-2.26,-2.86},{0.93,0.23},{-1.45,-4.11},{-2.53,-0.12},{-3.86,-2.76},{-2.98,0.21},{-2.97,0.16},{-2.97,-0.15},{-2.96,-0.17},{-3.11,-1.7},{-4.9,-0.48},{-2.05,-4.26},{-2.97,0.21},{0.93,-0.23},{-2.96,-0.14},{-2.96,0.16},{-2.99,0.21},{-4.98,-4.01},{-2.98,0.26},{-2.44,0.24},{-1.88,-2.94},{-3.19,0.14},{-2.96,-0.18},{-2.05,-4.15},{-2.41,2.89},{-1.93,-4.15},{-4.1,2.19},{-4.05,-2.7},{-2,-3.06},{-3.08,-3.43},{-2.96,0.17},{-3.78,-0.85},{-1.91,-3.85},{-2.99,-0.2},{-4.9,0.48},{-1.79,-2.98},{-2.94,-0.24},{-2.99,0.2},{-1.97,-3.04},{-2.97,0.18},{-2.96,-0.16},{-2.04,-4.15},{-2.9,0.04},{-1.9,-4.26},{-1.91,-3.66},{-2.98,-0.19},{-2.95,0.15},{-2.07,-4.31},{-2.97,-0.2},{-2.99,-0.19},{-1.82,-3.52},{-4.45,-3.54},{-2.97,0.18},{-2.97,-0.2},{-2.97,-0.14},{-2.98,-0.18},{-2.97,0.2},{-2.98,-0.21},{-2.97,0.19},{-2.09,-3.48},{-2.97,-0.18},{-3.08,-0.26},{-2.97,0.15},{-1.63,-3.75},{-2.97,0.2},{-2.98,0.18},{-2.15,-2.92},{-2.33,-3.07},{-1.26,-2.36},{-3.63,-1.88},{-3.71,-2.31},{-2.38,-4.34},{-2.96,-0.14},{-2.92,0.18},{-3.47,-3.81},{-3.49,-3.92},{-2.98,-0.19},{-2.44,-3.22},{-3.41,-2.83},{-2.98,-0.17},{-2.1,-2.95},{-2.11,-4.3},{-2.96,0.18},{-3.15,2.24},{-1.9,-4.15},{-1.98,-2.83},{-2.57,-2.92},{-2.16,-2.55},{0.3,0.62},{-3,-0.29},{-3.15,-2.24},{-2.97,-0.18},{-2.97,-0.21},{-2.97,0.13},{-3.31,-2.84},{-2.97,0.15},{-1.87,-4.35},{-3.53,-1.87},{-1.53,-1.23},{-3.68,-1.95},{-2.93,-0.16},{-2.12,-3.28},{-2.99,-0.21},{-1.62,-3.03},{-1.68,-4.53},{-1.57,-3.68},{-2.41,-2.89},{-2.75,-2.85},{-2.82,-0.1},{-3.95,-3.6},{-2.97,-0.15},{-3.85,2.57},{-3.9,-0.45},{-2.75,-3.53},{-1.71,-3.66},{-2.25,-2.75},{-2.57,-4.21},{-3.4,-2.65},{-2.43,-2.86},{-3.02,-0.19},{-3,-1.95},{-3.19,0.09},{-2.97,0.15},{-2.97,-0.13},{-3.15,-2.72},{-3.86,-3.71},{-2.1,-2.51},{-3.09,-4.09},{-2.99,-0.21},{-3.62,-3.86},{-2.52,1.75},{-3.5,-3.88},{-3.02,-0.26},{-3.88,-2.32},{-4.21,-3.15},{-4.15,-3.28},{-3,0.16},{-3.36,-2.95},{-3.19,-0.14},{-4.25,-3.06},{-4.21,-3.25},{-2.92,0.01},{-4.1,-2.19},{-3.22,-2.93},{-3.48,-4.43},{-3.67,-3.38},{-3.6,-3.18},{-3.97,-2.3},{-3.85,-2.57},{-3,-0.16}} \fill[blue] (\p) circle (.8pt);
+\fill[magenta] (6.27,0) circle (2pt);
+\fill[magenta] (3.38,0) circle (2pt);
+\fill[magenta] (-5.33,0) circle (2pt);
+\fill[magenta] (-5.96,0) circle (2pt);
+\draw[magenta,thick] (-2.87,0) circle (2pt);
+\draw[magenta,thick] (-2.88,0) circle (2pt);
+\draw[magenta,thick] (-3.16,0) circle (2pt);
+\draw[magenta,thick] (-3.16,0) circle (2pt);
+\end{tikzpicture}\caption{The $432$ meetings of zeros for the $3$ charges of Figure \ref{fig1}, in the complex plane of the times. The full magenta points are the births and deaths of Figure \ref{fig1}. The empty ones are $4$ other births and deaths, for other signs of the charges, too close to be separated here.}\label{fig4}\end{figure}
+
+The script \texttt{counts.py} counts the zeros, the visits to infinity and the meetings for generic complex data, by continuation and monodromy. Here is a table of the numbers.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$N$&$2$&$3$&$4$&$5$&$6$\\
+\hline
+zeros, $Z_N$&$4$&$\mathbf{52}$&$\mathbf{480}$&$\mathbf{2720}$&$11840$\\
+\hline
+visits to infinity, $I_N$&$6$&$\mathbf{96}$&$\mathbf{504}$&$1920$&$6240$\\
+\hline
+meetings, $F_N$&$0$&$\mathbf{432}$&$\mathbf{6696}$&$49680$&$263520$\\
+\hline
+$F_N/2^{N-1}$&$0$&$108$&$837$&$3105$&$8235$\\
+\hline
+\end{tabular}
+\end{center}
+The numbers in boldface are those found also numerically, the $2720$ zeros for $N=5$ by the script \texttt{dominant.py} of Section 8.
+
+Real births and deaths are much less frequent. We consider $3$ charges with random real data, with normal positions and with velocities uniform in the ball of radius $0.9$, in $40$ samples. The script \texttt{births.py} computes the $432$ meetings by continuation, and in $2$ of the samples it misses one of them. The script \texttt{folds.py} searches directly for the real births and deaths, and then proves in ball arithmetic that each of them exists, and that they are different. It finds $76$ births and $76$ deaths, including the $2$ missing ones, which are at distances larger than $1000$ from the charges. So the mean number of births and deaths, for the $4$ sign classes together, is $3.8$, and the largest one is $12$. These are lower bounds from the point of view of proofs, since the search could miss some of them. In agreement with Theorem \ref{births} there are as many births as deaths in each sign class. The script \texttt{histories.py} follows the numbers $n_\varepsilon(t)$ in time. In the $3$ examples that we computed they are $2$ at the $2$ ends of the history, and $2$ or $4$ in between.
+
+\section{All the permutations of the zeros}
+
+We know from Theorem \ref{connected} that any zero can be moved to any other one by a loop of the time. We now show that there are no constraints at all on the permutations which can be obtained in this way, for $N\ge3$. In this section generic data means generic charges, positions and velocities, taken together.
+
+We use the forces as in Lemma \ref{irred}, but now all the data vary. Consider the set $\mathcal X$ of the $(q_i,a_i,\beta_i)$, together with a time $t$ and a complex zero $x$ at this time, with a choice of the $r_i$. Put
+\[
+ w_i=\frac{\mu_i}{r_i^3},\qquad z_i=x-a_i(t),\qquad f_i=w_iz_i,\qquad A_i=1-\frac{3f_i(M_if_i)^t}{Q_i(f_i)} .
+\]
+Then $x,t,\beta_i,w_i,f_i$ with $\sum_if_i=0$ determine the point up to the choice of the square roots $r_i$ of $Q_i(f_i/w_i)$, because $a_i=x-t\beta_i-f_i/w_i$, and because the $q_i$ are given by $w_ir_i^3=\mu_i$. So $\mathcal X$ is smooth of dimension $7N+1$, and it is irreducible by the proof of Lemma \ref{irred}. We have
+\begin{equation}\label{jac}
+ \frac{\partial E}{\partial x}=\sum_iw_iA_i,\qquad\det A_i=-2 .
+\end{equation}
+
+\begin{thm}\label{simple}
+For generic data all the meetings are simple, so there are $F_N$ of them, and in each of them exactly $2$ zeros come together.
+\end{thm}
+
+\begin{proof}
+We can assume $N\ge3$. By (\ref{jac}) the determinant of $\partial E/\partial x$ is a polynomial of degree $3$ in $w_1$, with leading coefficient $-2$, and its other coefficients are polynomials in $w_2,\ldots,w_N$ which depend on the $f_i,\beta_i$. Its discriminant is not identically $0$. Indeed for $\beta_i=0$, $f_1=e_1$, $f_2=e_2$, the other $f_i$ being equal, and for $w_2=1$ and $w_i=0$ with $i\ge3$, the matrix is diagonal with the entries $1-2w_1,w_1-2,w_1+1$. So the determinant has no multiple factors, and each of its irreducible factors contains $w_1$. The same holds after the choice of the square roots, which is an unramified operation. Thus the equation $\det(\partial E/\partial x)=0$ defines a hypersurface $\mathcal R\subset\mathcal X$ of multiplicity $1$, and on each component of $\mathcal R$ the $f_i,\beta_i$ and $w_2,\ldots,w_N$ are generic.
+
+The dimension of $\mathcal R$ is $7N$, the number of the data. By generic smoothness, for generic data the conditions $E=0$ and $\det(\partial E/\partial x)=0$ on $(t,x)$ have finitely many solutions, of multiplicity $1$. This means that on the smooth curve $E=0$ the determinant has simple zeros.
+\end{proof}
+
+So for real data a birth or a death always concerns $2$ equilibria, whose distance behaves as the square root of the time. We next show that these events do not take place at the same time.
+
+\begin{thm}\label{times}
+For generic data the $F_N$ meetings take place at different times, and these are also different from the times of the points with $\gamma=0$ in Lemma \ref{orders}.
+\end{thm}
+
+\begin{proof}
+Let $N\ge3$. At a meeting let $l\ne0$ be a row vector with $l\,\partial E/\partial x=0$. We have $l\,\partial E/\partial t\ne0$, because the curve $E=0$ is smooth. When the data change, let $\delta E$ be the change of $E$ at fixed $(t,x)$. Then the time of the meeting changes by
+\begin{equation}\label{dt}
+ \delta t=-\frac{l\,\delta E}{l\,\partial E/\partial t} .
+\end{equation}
+For a change of $\log q_i$ we have $\delta E=f_i$. We claim that $lf_i\ne0$ for at least $2$ values of $i$. Since $\sum_ilf_i=0$, it is enough to have one. By the previous proof the $f_i$ are generic with sum $0$. So for $N\ge4$ they span $\mathbb C^3$. For $N=3$, if all the $lf_i$ vanish then $lA_i=l$, and (\ref{jac}) gives $\sum_iw_i=0$. Then $\sum_iw_ia_i(t)=0$, so the $3$ charges are on a line at the time $t$, which does not happen for generic data.
+
+Suppose now that $2$ meetings have the same time for generic data. Then this is so on an open set of data, and the derivatives of the $2$ times are equal. Change $\beta_i$, and $a_i$ by $-t\,\delta\beta_i$, so that $a_i(t)$ is fixed. Then
+\[
+ \delta E=-\Big(\frac{2\beta_i}{1-\beta_i\cdot\beta_i}+3v_i\Big)\cdot\delta\beta_i\,f_i,\qquad v_i=\frac{(\beta_i\cdot z_i)z_i-(z_i\cdot z_i)\beta_i}{Q_i(z_i)} .
+\]
+If $lf_i\ne0$, we divide the corresponding $\delta t$ by the one for $\log q_i$, and we see that the vectors $v_i$ are the same for the $2$ meetings. We have
+\[
+ v_i+(1-\beta_i\cdot v_i)\beta_i=\frac{\beta_i\cdot z_i}{Q_i(z_i)}\,z_i
+\]
+which is not $0$ for generic $f_i,\beta_i$. So the line through $a_i(t)$ and $x$ is the same for the $2$ meetings. There are $2$ such lines, which are not parallel, and so $x$ is the same. Finally, for a change of $a_i$ we have $\delta E=-w_iA_i\delta a_i$. Since $A_i$ depends only on $z_i$, and is invertible, the vectors $w_il/(l\,\partial E/\partial t)$ are the same for the $2$ meetings, for all $i$. So the weights $w_i$ are proportional. But $x$ is the same, and the $r_i$ are the same up to signs. These signs are then all equal, and the $2$ meetings coincide.
+
+The times of the points with $\gamma=0$ depend only on the positions and velocities, and those of the meetings have nonzero derivatives with respect to some of the $q_i$.
+\end{proof}
+
+Thus a small loop about the time of a meeting exchanges $2$ zeros and does not move the others. To obtain all permutations we consider the pairs of zeros, and we change the data too.
+
+\begin{lem}\label{pairs}
+Consider the pairs of different complex zeros for the same charges, positions and velocities, at the same time. Over a suitable nonempty open set of data these pairs form an irreducible variety.
+\end{lem}
+
+\begin{proof}
+We can take $t=0$, and then there are $7N$ data. Let $(x,r_i)$ and $(x',r_i')$ be such a pair. The data being generic, both of them are generic zeros. So we can assume that the $f_i$ are pairwise nonparallel, that $\sum_if_i=0$ is the only relation of the form $\sum_{i\in I}f_i=0$ with $I\ne\emptyset$, and that $\sum_iw_i\ne0$, and the same for the second zero. Put
+\[
+ x'=x+d,\qquad v_i=\frac{r_i'}{r_i},\qquad\alpha_i=v_i^{-3} .
+\]
+The charges are the same, so $w_i'=\alpha_iw_i$, and the equation $\sum_iw_i'(z_i+d)=0$ gives
+\[
+ d=-\frac{\sum_i\alpha_if_i}{\sum_i\alpha_iw_i} .
+\]
+If $d=0$ then $v_i=\pm1$, and the sum of the $f_i$ with $v_i=1$ is $0$. So the $v_i$ are equal, and we have the same zero. Thus $d\ne0$.
+
+The pair is determined by $(x,f_i,w_i,v_i)$, which vary in an irreducible set $\mathcal B$ of dimension $5N$, and by the $(\beta_i,r_i)$. For each $i$ the latter have to satisfy
+\begin{equation}\label{fiber}
+ Q_i(z_i+d)=v_i^2Q_i(z_i),\qquad r_i^2=Q_i(z_i)
+\end{equation}
+where $z_i=f_i/w_i$, and where $Q_i$ depends on $\beta_i$. We claim that for a general point of $\mathcal B$ the solutions $(\beta_i,r_i)$ of (\ref{fiber}) form an irreducible surface. By changing $f_j$ and $f_k$ by opposite vectors, with $j,k\ne i$, we can change $d$ arbitrarily if $\alpha_j\ne\alpha_k$. So $z_i,z_i+d,v_i$ are general, and it is enough to have one example. For $z_i=e_1$, $z_i+d=e_2$ and $v=v_i$ with $v^2\ne0,1$ the first equation is
+\[
+ 1-\beta_1^2-\beta_3^2=v^2(1-\beta_2^2-\beta_3^2)
+\]
+for $\beta_i=(\beta_1,\beta_2,\beta_3)$. This is a smooth quadric, also at infinity. The function $Q_i(z_i)=1-\beta_2^2-\beta_3^2$ vanishes at first order on it near the point $(1,1,0)$. So it is not a square, and adding its square root $r_i$ gives an irreducible surface, as claimed.
+
+It follows that the pairs over the general points of $\mathcal B$ form an irreducible set of dimension $5N+2N=7N$. The other pairs are over a smaller subset of $\mathcal B$. If the solutions of (\ref{fiber}) form a surface for all $i$, then the dimension of the set of these pairs is smaller than $7N$. Otherwise for some $i$ the first equation in (\ref{fiber}) holds for all $\beta_i$. Then $z_i+d=\pm v_iz_i$, so $d$ is parallel to $f_i$, and by our assumptions this happens for one $i$ only. The dimension of the fiber is now $2N+1$. On the other hand $\sum_j\alpha_jf_j$ is parallel to $f_i$, which is a nontrivial condition on $\mathcal B$. It does not change if we multiply all the $v_j$ by the same number, and $d$ does not change either. Since $d=(\pm v_i-1)z_i$, this number can take at most $2$ values. So we have at least $2$ independent conditions, and the dimension of the set of these pairs is at most $5N-2+2N+1=7N-1$. In both cases there are no such pairs over generic data.
+\end{proof}
+
+We can now prove the main result of this section, which completes the proof of Theorem A.
+
+\begin{thm}\label{perm}
+For generic data and $N\ge3$, the loops of the time in the complex plane induce all the permutations of the $Z_N$ complex zeros.
+\end{thm}
+
+\begin{proof}
+Let $G$ be the group of the permutations which are induced by the loops in the space of all the data and of the time, avoiding the points where the $Z_N$ zeros are not simple and finite. With the $a_i(t)$ as coordinates instead of the $a_i$, the zeros do not depend on $t$. So Lemma \ref{pairs} says that $G$ acts transitively on the pairs of different zeros.
+
+Let $H$ be the group of the permutations induced by the loops of the time, for given generic data. We use the projection $(q_i,a_i,\beta_i,t)\to(q_i,a_i,\beta_i)$, which is a locally trivial fibration over the complement of a hypersurface, with the line of the times without finitely many points as fiber. As in the proof of Theorem \ref{connected}, the exact sequence of the fundamental groups shows that $H$ is a normal subgroup of $G$. By Theorems \ref{simple} and \ref{times}, and by $F_N>0$, the group $H$ contains the transposition of $2$ zeros. The conjugates of this transposition by the elements of $G$ are all the transpositions, and they are in $H$. So $H$ is the symmetric group.
+\end{proof}
+
+In the language of Galois theory, consider the equation satisfied by one coordinate of the zeros, over the field of the rational functions of $t$. Its group is the full symmetric group, so the zeros have no hidden structure, and there is no simpler equation behind. The condition $N\ge3$ is needed, since for $N=2$ the formula in Section 4 gives the cyclic group $\mathbb Z_4$. Theorem \ref{perm} is about generic charges, and we do not know if it holds for any given charges, with generic positions and velocities. For the transitivity this is so, by Theorem \ref{connected}.
+
+The script \texttt{monodromy.py} follows the zeros along random loops of the time, and identifies the group generated by the permutations, by using a theorem of Jordan. For $N=3$ it obtains the symmetric group on $52$ zeros from $8$ loops, and for $N=4$ the symmetric group on $480$ zeros from $14$ loops.
+
+\section{The geometry of 3 light cones}
+
+For charges at rest, and for $N$ large, the zeros are close to the points $C\pm iRn$, where the squares of the distances to $3$ charges vanish. For moving charges we have to study the common points of $3$ light cones. We consider $3$ charges, with generic positions and velocities.
+
+\begin{thm}\label{genus}
+The common points of the light cones of $3$ charges in uniform motion form a smooth curve $\Sigma$ of degree $8$ and genus $5$ in $\mathbb P^4$, which is canonically embedded. At a general time there are $8$ common points, and as functions of $t$ they have $24$ simple branch points, at different times. The curve $\Sigma$ has exactly $3$ vanishing thetanulls, one for each light cone.
+\end{thm}
+
+\begin{proof}
+The equation $L_i=0$ is homogeneous of degree $2$ in the coordinates $[kh:k\tau:X]$ of $\mathbb P^4$. As a quadratic form, $L_i$ has rank $3$, being $Q_i$ applied to $X-kp_i$. In the plane $kh=k\tau=0$ the $3$ equations are $Q_i(X)=0$, without common solutions. So the common points can be considered in $\mathcal W$ or in $\mathbb P^4$. At finite times the differential of $L_i$ in $a_i$ is $-2M_iz_i$, with $z_i\ne0$ because the other $2$ light cones do not meet at a point of $\Lambda_i$, and at $t=\infty$ we can vary the velocities instead. So for generic data the intersection is smooth of dimension $1$.
+
+A smooth intersection of $3$ quadrics in $\mathbb P^4$ is a canonical curve of genus $5$, see \cite{ACGH}. The function $t$ is given by the hyperplanes containing the plane $kh=k\tau=0$, which does not meet $\Sigma$, so its degree is $8$, and by the Riemann-Hurwitz formula the number of branch points is $2\cdot5-2+2\cdot8=24$, with multiplicities. By the computation in the proof of Lemma \ref{exceptional} below they are at $24$ different times, so they are simple.
+
+The quadric $L_i=0$ is the cone over a conic with vertex the line $\Lambda_i$, which does not meet $\Sigma$. The projection from this line maps $\Sigma$ to the conic, with degree $8/2=4$. If $D$ is the divisor of a fiber, then $2D$ is cut by a hyperplane, tangent to the cone, so it is a canonical divisor. We have $h^0(D)\ge2$, and $h^0(D)=2$ by Clifford's theorem, since a canonically embedded curve is not hyperelliptic. So $D$ is an even theta characteristic with nonzero sections.
+
+Conversely, let $D$ be a vanishing thetanull, with independent sections $s_0,s_1$. Then $s_0^2,s_0s_1,s_1^2$ are restrictions of linear forms to $\Sigma$, and the relation between them is a quadric of rank $3$ which contains $\Sigma$, and which determines $D$. The quadrics containing $\Sigma$ are the $uL_1+vL_2+wL_3$. The rank is at most $3$ when the minors of order $4$ vanish. These minors are quartic forms in $u,v,w$, which vanish at the $3$ coordinate points. The script \texttt{exceptional.py} shows, by exact computations modulo a prime for one choice of the data, that they span the space of all such quartics, which has dimension $12$. So this holds for generic data, and the minors have no other common zeros.
+\end{proof}
+
+The projection to the conic has a physical meaning. If $P$ is on the light cone of the moving charge $i$, then the vector $w_i-\sigma u_i$, with $\sigma=\sigma_+=\sigma_-$, is null and orthogonal to $u_i$. So the conic is that of the null directions in the rest space of the charge, and the map gives the direction in which the point $P$ is seen from the charge. A curve of genus $5$ which is not hyperelliptic or trigonal can have at most $10$ vanishing thetanulls, corresponding to the quadrics of rank $3$ which contain it, see Beauville \cite{Be}. For the theta characteristics of such curves, constructed from quadrics, see also Kulkarni and Vemulapalli \cite{KV}. The intersections of $3$ quadrics of rank $3$ depend on $3\cdot11-24=9$ parameters, while the curves of genus $5$ depend on $12$ parameters. For $3$ charges we have $18$ parameters, modulo a group of dimension $11$, generated by the Poincar\'e group and by the change of units. So the curves $\Sigma$ depend on at most $7$ parameters, and they are special among the curves with $3$ vanishing thetanulls.
+
+We can describe the $8$ points at $t=\infty$, or in hyperbolic space. Normalize the vectors $u_i$ by $\langle u_i,u_i\rangle=1$. By the proof of Theorem \ref{hypcount} the common points of the $3$ light cones are the $[P]$ with $\langle P,P\rangle=1$ and $\langle P,u_i\rangle=\pm1$.
+
+\begin{prop}\label{circles}
+Let $n$ be a unit normal to the span of $u_1,u_2,u_3$, with $\langle n,n\rangle=-1$. The $8$ points are
+\[
+ P=c_\varepsilon\pm(\langle c_\varepsilon,c_\varepsilon\rangle-1)^{1/2}\,n
+\]
+where $c_\varepsilon$ is the vector of the span with $\langle c_\varepsilon,u_i\rangle=\varepsilon_i$, for the $4$ choices of the signs up to a common sign. They are the points with $\cosh d=1$ for the vertices of the triangles $(\varepsilon_1u_1,\varepsilon_2u_2,\varepsilon_3u_3)$.
+\end{prop}
+
+\begin{proof}
+A vector $P$ with $\langle P,u_i\rangle=\varepsilon_i$ is of the form $c_\varepsilon+\lambda n$, and $\langle P,P\rangle=\langle c_\varepsilon,c_\varepsilon\rangle-\lambda^2$. Here $\varepsilon_i\langle P,u_i\rangle=1$ is $\cosh d$ for the distance to $\varepsilon_iu_i$.
+\end{proof}
+
+\begin{figure}[ht]\centering\begin{tikzpicture}[scale=1]
+\draw[brown] (0,0) circle (2.5);
+\draw[magenta,very thick] (-1.05,0.71)--(-1.09,0.64)--(-1.13,0.58)--(-1.15,0.51)--(-1.18,0.44)--(-1.19,0.36)--(-1.2,0.29)--(-1.2,0.21)--(-1.2,0.14)--(-1.19,0.06)--(-1.17,-0.01)--(-1.15,-0.08)--(-1.12,-0.15)--(-1.09,-0.21)--(-1.05,-0.27)--(-1,-0.33)--(-0.95,-0.39)--(-0.9,-0.44)--(-0.84,-0.48)--(-0.78,-0.52)--(-0.71,-0.55)--(-0.64,-0.58)--(-0.57,-0.6)--(-0.5,-0.62)--(-0.42,-0.62)--(-0.35,-0.63)--(-0.28,-0.62)--(-0.2,-0.61)--(-0.13,-0.59)--(-0.06,-0.57)--(0.01,-0.54)--(0.07,-0.5)--(0.14,-0.46)--(0.2,-0.41)--(0.25,-0.36)--(0.3,-0.31)--(0.34,-0.25)--(0.38,-0.18)--(0.42,-0.12)--(0.45,-0.05)--(0.47,0.02)--(0.48,0.1)--(0.49,0.17)--(0.5,0.25)--(0.49,0.32)--(0.48,0.39)--(0.47,0.47)--(0.44,0.54)--(0.42,0.61)--(0.38,0.67)--(0.34,0.73)--(0.3,0.79)--(0.24,0.85)--(0.19,0.9)--(0.13,0.94)--(0.07,0.98)--(0,1.01)--(-0.07,1.04)--(-0.14,1.06)--(-0.21,1.08)--(-0.28,1.08)--(-0.36,1.09)--(-0.43,1.08)--(-0.51,1.07)--(-0.58,1.05)--(-0.65,1.03)--(-0.72,1)--(-0.78,0.96)--(-0.84,0.92)--(-0.9,0.87)--(-0.96,0.82)--(-1.01,0.77)--(-1.05,0.71);
+\draw[blue] (-2.3,0.28)--(-2.37,0.27)--(-2.43,0.26)--(-2.47,0.23)--(-2.49,0.21)--(-2.49,0.19);
+\draw[blue,densely dotted] (-2.49,0.19)--(-2.49,0.18)--(-2.48,0.14)--(-2.45,0.09)--(-2.4,0.04)--(-2.34,-0.01)--(-2.26,-0.07)--(-2.16,-0.13)--(-2.05,-0.19)--(-1.93,-0.26)--(-1.79,-0.33)--(-1.64,-0.4)--(-1.47,-0.47)--(-1.3,-0.55)--(-1.12,-0.62)--(-0.94,-0.7)--(-0.74,-0.77)--(-0.55,-0.84)--(-0.35,-0.91)--(-0.15,-0.97)--(0.06,-1.04)--(0.25,-1.1)--(0.45,-1.15)--(0.64,-1.2)--(0.82,-1.25)--(1,-1.29)--(1.17,-1.32)--(1.33,-1.35)--(1.47,-1.38)--(1.6,-1.4)--(1.72,-1.41)--(1.83,-1.41)--(1.92,-1.41)--(1.99,-1.4)--(2.05,-1.39)--(2.09,-1.37)--(2.1,-1.35);
+\draw[blue] (2.1,-1.35)--(2.11,-1.34)--(2.12,-1.31)--(2.1,-1.27)--(2.07,-1.23)--(2.03,-1.18)--(1.96,-1.12)--(1.88,-1.07)--(1.78,-1)--(1.67,-0.94)--(1.55,-0.87)--(1.41,-0.8)--(1.26,-0.73)--(1.1,-0.66)--(0.93,-0.58)--(0.75,-0.51)--(0.56,-0.44)--(0.37,-0.36)--(0.17,-0.29)--(-0.03,-0.22)--(-0.23,-0.16)--(-0.43,-0.1)--(-0.63,-0.04)--(-0.83,0.02)--(-1.02,0.07)--(-1.2,0.12)--(-1.38,0.16)--(-1.55,0.19)--(-1.7,0.22)--(-1.85,0.25)--(-1.98,0.26)--(-2.1,0.28)--(-2.21,0.28)--(-2.3,0.28);
+\draw[blue] (0.42,-0.7)--(0.49,-0.88)--(0.57,-1.05)--(0.64,-1.22)--(0.72,-1.37)--(0.79,-1.51)--(0.86,-1.64)--(0.93,-1.76)--(1,-1.86)--(1.07,-1.94)--(1.13,-2.01)--(1.19,-2.06)--(1.24,-2.09)--(1.29,-2.11)--(1.33,-2.11)--(1.36,-2.09);
+\draw[blue,densely dotted] (1.36,-2.09)--(1.37,-2.09)--(1.4,-2.05)--(1.43,-2)--(1.45,-1.93)--(1.46,-1.85)--(1.47,-1.74)--(1.47,-1.63)--(1.46,-1.5)--(1.45,-1.36)--(1.43,-1.2)--(1.41,-1.04)--(1.37,-0.86)--(1.34,-0.68)--(1.29,-0.49)--(1.25,-0.29)--(1.19,-0.1)--(1.13,0.1)--(1.07,0.3)--(1.01,0.51)--(0.94,0.7)--(0.87,0.9)--(0.8,1.09)--(0.72,1.27)--(0.65,1.44)--(0.57,1.61)--(0.5,1.76)--(0.42,1.9)--(0.35,2.03)--(0.28,2.14)--(0.21,2.24)--(0.15,2.33)--(0.08,2.39)--(0.03,2.45)--(-0.03,2.48)--(-0.08,2.5)--(-0.1,2.5);
+\draw[blue] (-0.1,2.5)--(-0.12,2.5)--(-0.16,2.48)--(-0.19,2.44)--(-0.21,2.39)--(-0.23,2.32)--(-0.25,2.23)--(-0.25,2.13)--(-0.26,2.01)--(-0.25,1.88)--(-0.24,1.74)--(-0.22,1.59)--(-0.19,1.42)--(-0.16,1.25)--(-0.12,1.06)--(-0.08,0.88)--(-0.03,0.68)--(0.02,0.48)--(0.08,0.28)--(0.14,0.08)--(0.2,-0.12)--(0.27,-0.32)--(0.34,-0.51)--(0.42,-0.7);
+\draw[blue,densely dotted] (0.44,0.98)--(0.29,0.84)--(0.15,0.71)--(-0.01,0.57)--(-0.16,0.43)--(-0.32,0.29)--(-0.48,0.16)--(-0.64,0.02)--(-0.8,-0.11)--(-0.95,-0.23)--(-1.11,-0.35)--(-1.25,-0.47)--(-1.39,-0.57)--(-1.52,-0.67)--(-1.65,-0.76)--(-1.76,-0.84)--(-1.87,-0.91)--(-1.96,-0.97)--(-2.04,-1.01)--(-2.11,-1.05)--(-2.17,-1.07)--(-2.21,-1.09)--(-2.24,-1.09)--(-2.26,-1.07)--(-2.26,-1.07);
+\draw[blue] (-2.26,-1.07)--(-2.26,-1.05)--(-2.25,-1.02)--(-2.22,-0.97)--(-2.18,-0.91)--(-2.13,-0.84)--(-2.07,-0.76)--(-1.99,-0.67)--(-1.9,-0.57)--(-1.8,-0.47)--(-1.69,-0.36)--(-1.57,-0.24)--(-1.44,-0.11)--(-1.3,0.02)--(-1.16,0.15)--(-1.01,0.29)--(-0.85,0.43)--(-0.7,0.57)--(-0.54,0.7)--(-0.38,0.84)--(-0.22,0.97)--(-0.06,1.1)--(0.09,1.23)--(0.24,1.35)--(0.39,1.46)--(0.53,1.57)--(0.66,1.67)--(0.78,1.76)--(0.9,1.84)--(1,1.9)--(1.1,1.96)--(1.18,2.01)--(1.25,2.05)--(1.3,2.07)--(1.35,2.08)--(1.38,2.08)--(1.39,2.08);
+\draw[blue,densely dotted] (1.39,2.08)--(1.39,2.07)--(1.4,2.05)--(1.39,2.01)--(1.36,1.97)--(1.32,1.91)--(1.27,1.84)--(1.2,1.76)--(1.13,1.67)--(1.04,1.57)--(0.94,1.47)--(0.82,1.35)--(0.7,1.23)--(0.57,1.11)--(0.44,0.98);
+\fill (-0.12,1.06) circle (2pt) node[above] {$u_1$};
+\fill[black!50] (0.12,-1.06) circle (1.6pt);
+\fill (-1.2,0.12) circle (2pt) node[left] {$u_2$};
+\fill[black!50] (1.2,-0.12) circle (1.6pt);
+\fill (0.28,-0.33) circle (2pt) node[right] {$u_3$};
+\fill[black!50] (-0.28,0.33) circle (1.6pt);
+\end{tikzpicture}\caption{The $4$ circles which contain a vertex or its antipode for each of the $3$ vertices of a triangle on a sphere. Each circle gives $2$ of the $8$ common points of $3$ light cones. For a small triangle one circle is small and the $3$ others are close to great circles.}\label{fig5}\end{figure}
+
+On the sphere $S^3$ the picture is more familiar. There a triangle has $4$ circumscribed circles, up to the antipodal map, because each vertex can be replaced by its antipode, and each circle gives $2$ points as $C\pm iRn$. When the triangle is small, one circle is close to the circumscribed circle of the flat space, and the others are close to great circles. For moving charges this is what happens for small velocities.
+
+\begin{thm}\label{flat}
+Let the velocities be $\lambda\beta_i$, with generic $\beta_i$ and $\lambda\to0$. At the time $0$, with $a_1,a_2,a_3$ generic, $2$ of the $8$ common points converge to $C\pm iRn$, with $C$ and $R$ the center and the radius of the circle through the $a_i$, and $n$ a unit normal to its plane. The other $6$ go to infinity, and $\lambda^2x$ converges for them to the $6$ nonzero solutions of
+\[
+ X\cdot X=0,\qquad(\beta_i\cdot X)^2-2a_i\cdot X=(\beta_j\cdot X)^2-2a_j\cdot X\qquad(i,j=1,2,3),
+\]
+which are finite in number and simple.
+\end{thm}
+
+\begin{proof}
+At $\lambda=0$ the equations are $(x-a_i)\cdot(x-a_i)=0$. The solutions are $C\pm iRn$, and they are simple, because the vectors $C-a_i\pm iRn$ are linearly independent. So $2$ of the $8$ points converge to them. For the other ones put $x=\lambda^{-2}X$. Multiplying the equation of the light cone by $\lambda^2$ we obtain
+\[
+ \lambda^{-2}X\cdot X-2a_i\cdot X+(\beta_i\cdot X)^2=O(\lambda^2)+O(X\cdot X),
+\]
+where the errors are polynomials in $X$. With $\delta=\lambda^{-2}X\cdot X$ as an additional unknown, the limit is the system of the statement. Its $3$ equations have degree $2$, and at infinity they reduce to $X\cdot X=0$ and $(\beta_1\cdot X)^2=(\beta_2\cdot X)^2=(\beta_3\cdot X)^2$. The last conditions say that $X$ is orthogonal to $2$ independent real vectors $\beta_i\pm\beta_j$, so that $X$ is proportional to a real vector and $X\cdot X\ne0$. So there are $8$ solutions with multiplicities. The solution $X=0$ has multiplicity $2$, since the linear parts of the last equations vanish on the line of $n$, where $X\cdot X\ne0$ for $X\ne0$. For generic data the $6$ other ones are simple, the derivative in the $a_i$ of the last $2$ equations being onto, and each of them is the limit of one common point.
+\end{proof}
+
+The script \texttt{lightcones.py} checks these statements on examples. It finds the $8$ common points, the $24$ branch points, the $24$ and $16$ points of Lemma \ref{special}, and for small velocities the $2$ points close to $C\pm iRn$ and the $6$ points at distance of order $\lambda^{-2}$. In the example, for $\lambda=0.01$ the first $2$ points are at distance $0.00006$ from $C\pm iRn$. The numbers $\lambda^2\|x\|$ for the $6$ other ones are $4.098$, $18.093$, $27.514$, each of them for $2$ conjugate points, and for $\lambda=0.1$ they are $4.075$, $18.042$, $27.427$.
+
+\section{One dominant charge among many}
+
+Suppose now that one of the charges is much larger than the others. For charges at rest all the zeros can then be found by hand, see \cite{FL,GL}, and we do the same for moving charges. It is convenient to have $N$ charges numbered from $1$ to $N$, the last one being the large one. The charge $q_N$ is fixed, and $q_i=\varepsilon c_i$ for $i<N$, with $c_i\ne0$ fixed and $\varepsilon\to0$.
+
+\begin{thm}\label{dominant}
+For generic positions and velocities, and for $\varepsilon$ small enough, the $Z_N$ zeros at a given time are simple, and they converge to the following points when $\varepsilon\to0$.
+\begin{enumerate}
+\item For each $i<N$, $2^N$ zeros converge to the position of the charge $i$.
+\item For each pair $i,j<N$, $9\cdot2^{N-3}$ zeros converge to each of the $4$ common points of the light cones of $i$ and $j$ in the plane of the charges $i,j,N$.
+\item For each triple $i,j,l<N$, $27\cdot2^{N-4}$ zeros converge to each of the $8$ common points of the light cones of $i,j,l$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+We construct these zeros. Put $\mu_i=\varepsilon\mu_i'$ for $i<N$, and fix the sign of $r_N$. Let $S$ be the set of the indices in question, and let $X$ be one of the points. For generic data $L_j(X)\ne0$ for $j\notin S$, and we fix the signs of these $r_j$, in $2^{N-1-|S|}$ ways.
+
+For $|S|\ge2$ put $\delta=\varepsilon^{1/3}$ and $r_i=\delta\rho_i$ for $i\in S$. The equations are
+\[
+ L_i(x)=\delta^2\rho_i^2\quad(i\in S),\qquad\mu_N\frac{z_N}{r_N^3}+\sum_{i\in S}\mu_i'\frac{z_i}{\rho_i^3}+\delta^3\sum_{j\notin S,\,j\ne N}\mu_j'\frac{z_j}{r_j^3}=0 .
+\]
+At $\delta=0$ we have $x=X$. The vectors $z_i=X-a_i$ with $i\in S$ are linearly independent, and $z_N$ is in their span, so that $\mu_Nz_N/r_N^3=-\sum_S\gamma_iz_i$ with unique $\gamma_i$. For generic data they are nonzero, and $\rho_i^3=\mu_i'/\gamma_i$ has $3^{|S|}$ solutions. We check that they are simple. Let $(\delta x,(\delta\rho_i))$ be in the kernel of the derivative. For $|S|=3$ the first equations give $\delta x=0$, the differentials of the $L_i$ being independent, and then $\delta\rho_i=0$. For $|S|=2$ the first equations show that $\delta x=0$ if it is in the plane of the $z_i$. The component of the second equation orthogonal to this plane is $s=\mu_Nr_N^{-3}+\sum_S\mu_i'\rho_i^{-3}$ times that of $\delta x$, and $s\ne0$ because the $3$ charges are not on a line. So we have again $\delta x=0$. By the implicit function theorem each solution gives one zero for $\varepsilon$ small.
+
+For $S=\{i\}$ put $r_i=\varepsilon^{1/2}\rho$, and let $\Phi$ be the sum of the $E_j$ with $j\ne i$, with $\Phi=\Phi_N$ at $\varepsilon=0$. The equations become
+\[
+ x-a_i=-\varepsilon^{1/2}\frac{\rho^3}{\mu_i'}\Phi(x),\qquad\rho^4Q_i(\Phi(x))=\mu_i'^2 .
+\]
+At $\varepsilon=0$ we have $x=a_i$ and $4$ simple solutions $\rho$, since $Q_i(a_i-a_N)\ne0$.
+
+All these zeros are different, since the $r_i$ which tend to $0$ determine $S$. Their number is
+\[
+ 2^{N-1}\Big(2(N-1)+9\binom{N-1}2+27\binom{N-1}3\Big)=Z_N .
+\]
+It remains to see that there are no others. For each $\varepsilon\ne0$ the positions and velocities for which the zeros are not $Z_N$ simple ones are contained in a proper algebraic subset. So for generic positions and velocities this happens for finitely many values of $\varepsilon$ only, and not for $\varepsilon$ small.
+\end{proof}
+
+The script \texttt{dominant.py} computes the limit points and starts Newton's method from the corresponding approximations. For $\varepsilon=10^{-9}$ it finds in this way $480$ different zeros for $N=4$ and $2720$ for $N=5$, that is, all of them, at several times. For $N$ large the third case dominates, the other zeros being a fraction $O(1/N)$ of the total.
+
+We now follow the zeros in time. In the real domain there is an additional difficulty, since the limit points can degenerate at certain times. We call exceptional the times $t\in\mathbb C$ at which one of the generic assumptions in the previous proof fails.
+
+\begin{lem}\label{exceptional}
+For generic data the exceptional times are finite in number, and for generic real data none of them is real.
+\end{lem}
+
+\begin{proof}
+At an exceptional time one of the following happens. For a triple $S$, $2$ of the $8$ points come together, or one of them is on another light cone, or in the plane of the charges of $S$, or in the plane of $2$ of them and of the charge $N$. In the last case a number $\gamma_i$ vanishes, and this is also the case where one of the $4$ points of a pair is on a third light cone. The remaining degeneracies, for pairs and for single charges, require that $3$ charges are on a line, or that some $Q_i$ vanishes at a difference of positions, or that $Q_i$ and $Q_j$ have a common isotropic vector in the plane of the charges $i,j,N$. For generic real data this does not happen at real times. Indeed the $Q_i$ are positive, and a real plane contains with an isotropic vector also its conjugate. So the plane would be one of finitely many fixed real planes, which are $2$ real conditions on its direction, for one real parameter $t$.
+
+Each of the $4$ cases above is described by $4$ algebraic equations for $(t,x)$, of degrees $(2,2,2,3)$ or $(2,2,2,2)$. We claim that for generic data the solutions are finite in number and simple, and that in each case their times are different. When there are no solutions at infinity, this means that the characteristic polynomial of the multiplication by $t$, on the algebra of the functions on the set of solutions, has nonzero discriminant. So it is an open condition, and it is enough to have one example. The script \texttt{exceptional.py} does this for $5$ charges with rational data, by exact computations modulo the prime $2^{31}-1$. In the $4$ cases there are no solutions at infinity, the algebra has dimension $24,16,24,24$, and the characteristic polynomial of $t$ is squarefree.
+
+If the data are real and an exceptional time is real, then the complex conjugate $\bar x$ of the exceptional point is also exceptional, at the same time. Since $x$ is on the light cones of $S$ and is not the position of a charge, it is not real. So $\bar x\ne x$, in contradiction with the claim.
+\end{proof}
+
+In particular, at real times the $8$ common points of $3$ light cones remain distinct, and they can be followed separately. They are at finite distance, because the $Q_i$ have no common isotropic vector. We obtain the law of the path of a typical zero.
+
+\begin{thm}\label{paths}
+Let $(a_i,\beta_i)$, with $i\ge0$, be independent random variables, with a common law $\rho$ which has a density on the set $\{|\beta|<1\}$ of $\mathbb R^3\times\mathbb R^3$. Let $J$ be a compact interval, and take a charge $1$ at $a_0+t\beta_0$, together with the charges $\varepsilon c_i$ at $a_i+t\beta_i$, for $1\le i<N$, with $c_i=\pm1$. Almost surely there are numbers $\eta_N>0$, depending on the sample and on $J$, such that for $0<\varepsilon_N<\eta_N$ all the zeros remain simple and finite for $t\in J$, and such that the path of a uniformly chosen zero converges in law, in the space of the continuous functions from $J$ to $\mathbb C^3$, to the following random path. Choose $3$ independent charges with the law $\rho$, choose one of the $8$ common points of their light cones at the beginning of $J$, with equal probabilities, and follow it.
+\end{thm}
+
+\begin{proof}
+Almost surely the data are generic, for all $N$. For fixed $N$ there are no exceptional times in $J$, by Lemma \ref{exceptional}. So the solutions at $\varepsilon=0$ in the proof of Theorem \ref{dominant} depend continuously on $t\in J$, and by compactness the implicit function theorem applies uniformly. Thus for $\varepsilon$ small each of the $Z_N$ zeros stays at distance at most $1/N$ from the path of its limit point.
+
+The paths which come from the triples are a proportion $1-O(1/N)$ of the total, and each triple gives the same number of paths near each of its $8$ limit paths. So up to an error which tends to $0$ we have to choose $3$ different indices, and then one of the $8$ paths. The empirical measure of the triples of indices converges almost surely to $\rho\otimes\rho\otimes\rho$. The set of the $8$ paths depends continuously on the triple, on an open set of full measure. This gives the result.
+\end{proof}
+
+Recall that these $8$ paths are parts of one curve $\Sigma$ of genus $5$. In the limit of slow charges one of them, chosen at random, is one of the paths $C(t)\pm iR(t)n(t)$ with probability $1/4$. This agrees with the numbers $Z_N$ and $2^{N-4}(N-1)(9N^2-27N+34)$, whose quotient tends to $4$.
+
+\section{The limit for comparable charges}
+
+In this section we drop the assumption that one charge dominates, and we prove Theorem D. The time $t$ is fixed, and we can assume that it is $0$, by replacing the law of $(a,\beta)$ by that of $(a+t\beta,\beta)$. Let $\rho$ be a probability measure on a bounded open set $\Omega\subset\mathbb R^3\times\{|\beta|<b\}$, with $b<1$, having a bounded density, which is bounded from below by a positive constant on each compact subset of $\Omega$. The $(a_i,\beta_i)$ are independent, with the law $\rho$. The charges are given nonzero real numbers, which can depend on $N$, with
+\[
+ \log K_N=o(N),\qquad K_N=\frac{\max_i|q_i|}{\min_i|q_i|}.
+\]
+
+\begin{thm}\label{bulk}
+Under these assumptions, the empirical distribution of the $Z_N$ complex zeros, at a given time, converges weakly, almost surely, to the law $\Lambda$ of a uniformly chosen common point of the light cones of $3$ independent charges with the law $\rho$.
+\end{thm}
+
+We will prove at the same time the following estimate for the speed of convergence.
+
+\begin{thm}\label{rate}
+There is an open set $U\subset\mathbb C^3$ with $\Lambda(U)=1$, such that if $\nu$ is the empirical distribution of the zeros and $\varphi$ is a smooth function with compact support in $U$ then, almost surely,
+\[
+ \int\varphi\,d\nu-\int\varphi\,d\Lambda=O\Big(\Big(\frac{\log N}N\Big)^{1/2}+\frac{\log K_N}N\Big)
+\]
+with a constant which depends on $\varphi$.
+\end{thm}
+
+The proof follows the one in \cite{GL} for charges at rest, where one mass is changed until it dominates the others. We explain the steps, with the modifications due to the forms $Q_i$. In one respect the situation is simpler now, since for generic data there are no zeros at infinity, and we can work directly in $\mathbb P^3$. For $p=(a,\beta)$ and $P=(k,X)$ we write $L_p(P)$ for the quadratic form $L_i$ of a charge with $a_i=a$ and $\beta_i=\beta$. Let $\omega$ be the Fubini-Study form of $\mathbb P^3$, normalized to have integral $1$ on the lines, and put
+\[
+ \lambda_p(P)=\log\frac{|L_p(P)|}{\|P\|^2},\qquad V_N=\frac1N\sum_{i=1}^N\lambda_{p_i},\qquad V=\int\lambda_p\,d\rho(p).
+\]
+With $dd^c=(i/\pi)\partial\bar\partial$, the currents $T_N=2\omega+dd^cV_N$ and $T_*=2\omega+dd^cV$ are the averages of the currents of integration on the quadrics $L_p=0$.
+
+\begin{lem}\label{potential}
+The function $V$ is continuous, and almost surely $V_N-V\le C(\log N/N)^{1/2}$ on $\mathbb P^3$ for $N$ large, with a constant $C$. There is an open set $U\subset\mathbb C^3$ with $\Lambda(U)=1$ on which $T_*$ locally dominates a positive multiple of $\omega$, also after pullback to holomorphic curves.
+\end{lem}
+
+\begin{proof}
+For $\|P\|=1$ the function $p\to L_p(P)$ is a polynomial of degree at most $4$. It is not $0$, since at $\beta=0$ it is $(X-ka)\cdot(X-ka)$, which vanishes identically only for $k=0$ and $X\cdot X=0$, and then $L_p(P)=(\beta\cdot X)^2$. By compactness the norm of the coefficients is bounded from below, so the measure of the set of $p\in\Omega$ with $|L_p(P)|<u$ is $O(u^\alpha)$ for some $\alpha>0$, uniformly in $P$. The logarithms are therefore uniformly integrable, with uniformly bounded second moments, and $V$ is the uniform limit of the averages of the continuous functions $\max(\lambda_p,-m)$.
+
+For the estimate we put $\lambda_p'=\max(\lambda_p,-A\log N)$, and we let $V_N'$ be the average of the $\lambda_{p_i}'$. If $A$ is large, the mean of $\lambda_p'$ differs from $V$ by at most $1/N$. By Bernstein's inequality the probability that $V_N'$ differs at a given point from its mean by more than $C(\log N/N)^{1/2}$ is at most $N^{-C'}$, with $C'$ as large as we want if $C$ is large. The functions $\lambda_p'$ have Lipschitz constant $O(N^A)$, so it is enough to consider a number of points which is polynomial in $N$. By the Borel-Cantelli lemma, almost surely
+\begin{equation}\label{uniform}
+ |V_N'-V|\le C\Big(\frac{\log N}N\Big)^{1/2}
+\end{equation}
+on $\mathbb P^3$ for $N$ large, with another constant $C$. Since $V_N\le V_N'$, this proves the first $2$ assertions.
+
+Let $x$ be a common point of the light cones of $p_1,p_2,p_3$, and assume that it is a simple one. The vector $z=x-a_j$ satisfies $Q_j(z)=0$ and it is not $0$, so its real and imaginary parts are nonzero and orthogonal for $Q_j$, and in particular independent. The differential of $a\to Q_j(x-a)$ at $a_j$, for real $a$, is given by $-2M_jz$, and it has rank $2$ over the real numbers. So the average of the divisors $L_p=0$, with a smooth density supported near $p_j$, is a smooth form near $x$. It is positive in the directions $v$ with $M_jz\cdot v\ne0$. The $3$ vectors $M_jz$, for $j=1,2,3$, are linearly independent, so the sum of the $3$ forms is positive definite. Since the density of $\rho$ is bounded from below near the $p_j$, this proves the last assertion.
+\end{proof}
+
+We next need Theorem \ref{dominant} in a quantitative form. Divide the charges by the last one, and replace the last one by a parameter. So the coefficients $\mu_i$ are now $(c_1,\ldots,c_{N-1},\tau)$, and $K=\max_i(|c_i|,|c_i|^{-1},1)$ satisfies $\log K\le\log K_N+O(1)=o(N)$. For $\tau$ large we are in the situation of the last section, with $\varepsilon=1/\tau$.
+
+For given data let $\sigma$ be the minimum of $1/N$ and of the following numbers, for all the sets $S$ with $1\le|S|\le3$ and all the corresponding limit points $X$, with $z_i=X-a_i$. First, $(1+\|X\|^2)^{-1}$, the numbers $|L_j(X)|$ with $j\notin S$, and the distances between the limit points for the same $S$. For $|S|\ge2$ also the coefficients $|\gamma_i'|$ and the number $|1+\sum_S\gamma_i'|$, where $-z_N=\sum_S\gamma_i'z_i$. For $|S|=3$, the determinants of the $z_i$ and of the $M_iz_i$. For $|S|=2$, the norm of $z_i\wedge z_j$ and the numbers $|M_iz_i\cdot z_j|$ and $|M_jz_j\cdot z_i|$.
+
+\begin{lem}\label{quantitative}
+There is a constant $B$ such that almost surely $\sigma\ge N^{-B}$ for $N$ large. There is a constant $b$ such that, with $L=(K/\sigma)^b$, for $\tau\ge L^{24}$ all the $Z_N$ zeros are those of Theorem \ref{dominant}, with
+\[
+ \|x-X\|\le2L^2\delta,\qquad(2L)^{-1}\delta\le|r_i|\le2L\delta\quad(i\in S),\qquad|r_j|\ge L^{-1}\quad(j\notin S)
+\]
+where $\delta=\tau^{-1/2}$ for $|S|=1$ and $\delta=\tau^{-1/3}$ otherwise.
+\end{lem}
+
+\begin{proof}
+Let $f$ be one of the numbers defining $\sigma$, other than $1/N$. It depends on at most $5$ of the charges, it is nonzero for generic data, and $f^2$ is an algebraic function of the real data. So it satisfies an equation $\sum_kh_k(p)f^{2k}=0$ with polynomials $h_k$ and $h_0\ne0$. There are finitely many such equations, independent of $N$. If $f\le u\le1$ then $|h_0(p)|\le Cu^2$, because the $h_k$ are bounded on $\Omega^5$. The probability of this is $O(u^\alpha)$ for some $\alpha>0$, and there are $O(N^5)$ choices of the charges. For $u=N^{-B}$ with $B$ large the sum over $N$ of the probabilities is finite, and we use the Borel-Cantelli lemma.
+
+For the second assertion we use the equations in the proof of Theorem \ref{dominant}, with $\delta$ as a parameter. The numbers $\gamma_i=\gamma_i'r_N^{-3}$, the solutions $\rho_i$ at $\delta=0$, their inverses, and the inverse of the derivative at the solution are bounded by powers of $K/\sigma$. Indeed for $|S|=3$ this derivative is inverted by means of the determinants of the $M_iz_i$ and of the $z_i$. For $|S|=2$ the orthogonal component of $\delta x$ is found by dividing by $s$, which is $r_N^{-3}(1+\sum_S\gamma_i')$, and the component $\alpha z_i+\beta z_j$ by dividing by $M_iz_i\cdot z_j$ and $M_jz_j\cdot z_i$, since $M_iz_i\cdot z_i=0$. The case $|S|=1$ is clear. The derivatives of order $1$ and $2$ of the equations are bounded by powers of $K/\sigma$, in a ball whose radius is such a power, for all the signs of the $r_j$, since each sum has at most $N\le1/\sigma$ terms. The contraction argument in \cite{GL} then gives the stated estimates for $b$ large. The solutions obtained are different, and by Theorem \ref{dominant} they are $Z_N$ in number.
+\end{proof}
+
+Let $\nu_\tau$ be the empirical measure of the zeros for the parameter $\tau$, so that $\nu_1$ is the measure in the theorem, if we divide the $\mu_i$ by $\mu_N$. We put $b_N=C_1(\log K+\log N)$, with a constant $C_1$ such that $e^{b_N}\ge N^6L^{24}$, which is possible by Lemma \ref{quantitative}. We have $b_N=o(N)$. Let $\theta_N$ be the uniform probability measure on the interval from $e^{b_N}$ to $2e^{b_N}$, and let $\bar\nu_N$ be the corresponding average of $\nu_\tau$.
+
+\begin{lem}\label{compare}
+For each smooth function $\varphi$ on $\mathbb P^3$, almost surely the difference between the integrals of $\varphi$ for $\bar\nu_N$ and $\Lambda$ is $O((\log N/N)^{1/2})$, and on the support of $\bar\nu_N$ we have
+\[
+ |V_N-V|=O\Big(\Big(\frac{\log N}N\Big)^{1/2}+\frac{b_N}N\Big)
+\]
+for $N$ large.
+\end{lem}
+
+\begin{proof}
+All the zeros $x$ in question are at distance at most $2L^2e^{-b_N/3}\le2N^{-2}L^{-6}$ from the limit points $X$. The zeros coming from triples are a proportion $1-O(1/N)$ of the total. So the integral of $\varphi$ is, up to $O(1/N)$, the average over the choices of $3$ different indices of a bounded function of the $3$ charges, namely the average of $\varphi$ over the $8$ common points. If we change one of the charges this changes by $O(1/N)$. By the inequality of McDiarmid \cite{McD} and the Borel-Cantelli lemma it differs from its mean by $O((\log N/N)^{1/2})$.
+
+For the second assertion we compare $V_N$ and $V_N'$ at $x$. For $j\notin S$ we have $|L_j(X)|\ge\sigma$, and so $|L_j(x)|\ge\sigma/2$ for $N$ large. Also $1+\|x\|^2=O(1/\sigma)$. Since $\sigma\ge N^{-B}$ we have $\lambda_{p_j}(x)\ge-A\log N$ if $A$ is large, and the corresponding terms of $V_N$ and $V_N'$ are equal. The other terms are at most $3$ in number, and they are $O(b_N)$ by Lemma \ref{quantitative}. So $V_N-V_N'=O(b_N/N)$ at $x$. We use (\ref{uniform}).
+\end{proof}
+
+\begin{proof}[Proof of Theorems \ref{bulk} and \ref{rate}]
+Consider the zeros for all the complex values of $\tau$. For all but finitely many $\tau$ they are $Z_N$ in number, simple and finite. Let $\mathcal C$ be the normalization of the closure of the curve formed by these zeros in $\mathbb P^3\times\mathbb P^{N-1}\times\mathbb P^1$, with the projections $g_1:\mathcal C\to\mathbb P^1$ to $\tau$, of degree $Z_N$, and $g_2:\mathcal C\to\mathbb P^3$. At $\tau=1$ they are simple and finite, and we obtain $\nu_1$.
+
+\emph{The degree of $g_2$.} Let $A_N=\int g_2^*\omega$. We claim that $A_N=O(Z_N/N)$. This is the number of the points of $\mathcal C$ on a general plane of $\mathbb P^3$, which can be chosen such that they are simple and at good values of $\tau$. These points are isolated and simple solutions of the equation of the plane and of the conditions of Section 2, in which $w_N=\tau y_N^3$, so that the second condition is now the vanishing of a section of $\mathcal Q\otimes\mathcal O(3Y+D)$, with $D$ the class of the points of $\mathbb P^1$. All the bundles are generated by their sections, so the number of isolated simple solutions is at most
+\[
+ \int H(2H+2Y)^{N-1}\sum_{k=0}^3H^{3-k}(3Y+D)^k=2^{N-1}\Big(1+6(N-1)+27\binom{N-1}2\Big),
+\]
+which proves the claim.
+
+\emph{The divisors of the $L_i$.} We claim that $L_i$, viewed as a section of a line bundle on $\mathcal C$, vanishes only over $\tau=0$ and $\tau=\infty$. If $L_i=0$ at a point with $\tau\ne0,\infty$, then $\gamma=0$ there. By \cite{FL}, for generic data the only solutions with $\gamma=0$ are the points $(a_j,e_j)$, for all nonzero values of the charges, and they are isolated of multiplicity $2^{N-1}$. So they are not limits of zeros.
+
+\emph{Conclusion.} Let $[\tau,\tau']$ be the chordal distance on $\mathbb P^1$, at most $1$, and put
+\[
+ \phi=C_0b_N-\log[g_1,1]+\int\log[g_1,\tau]\,d\theta_N(\tau).
+\]
+For a large constant $C_0$ we have $\phi\ge0$, and $\phi=O(b_N)$ over $0$ and $\infty$. Moreover $dd^c\phi=g_1^*(\theta_N-\delta_1)$. The measure $g_2^*T_N$ is carried by the divisors of the $L_i$, and has the mass $2A_N$. So
+\[
+ 0\le\frac1{Z_N}\int\phi\,g_2^*T_N=O\Big(\frac{b_NA_N}{Z_N}\Big)=O\Big(\frac{b_N}N\Big).
+\]
+Integration by parts, justified as in \cite{GL}, gives
+\[
+ \frac1{Z_N}\int\phi\,g_2^*(T_*-T_N)=\int(V-V_N)\,d(\bar\nu_N-\nu_1).
+\]
+Put $e_N=(\log N/N)^{1/2}+b_N/N$. The integral for $\bar\nu_N$ is $O(e_N)$ by Lemma \ref{compare}, and the integral for $\nu_1$ is at least $-O(e_N)$ by Lemma \ref{potential}. So $Z_N^{-1}\int\phi\,g_2^*T_*=O(e_N)$. Let now $\varphi$ be a smooth function with compact support in $U$. The forms $\pm dd^c\varphi$ are bounded by a multiple of $T_*$, also after pullback, and
+\[
+ \Big|\int\varphi\,d(\bar\nu_N-\nu_1)\Big|=\Big|\frac1{Z_N}\int\phi\,dd^c(\varphi\circ g_2)\Big|\le\frac{C_\varphi}{Z_N}\int\phi\,g_2^*T_*=O(e_N).
+\]
+By Lemma \ref{compare} the same estimate holds for $\Lambda$ instead of $\bar\nu_N$, and $e_N=O((\log N/N)^{1/2}+\log K_N/N)$. This proves Theorem \ref{rate}. Since $\Lambda(U)=1$, Theorem \ref{bulk} follows, by applying this to a countable dense set of functions.
+\end{proof}
+
+The law $\Lambda$ can be described without choosing charges, and this has a consequence for the real equilibria.
+
+\begin{thm}\label{density}
+We have $\Lambda=T_*^3/8$, and $\Lambda$ is absolutely continuous on $\mathbb C^3$. Almost surely the equilibria for all the $2^{N-1}$ sign classes, at a given time, are $o(Z_N)$ in number. So on the average over the sign classes there are $o(N^3)$ equilibria.
+\end{thm}
+
+\begin{proof}
+The current $T_*$ has the continuous potential $V$, so its powers are defined. By the uniform integrability of the $\lambda_p$, for each positive closed current $S$ with continuous potentials, or on a fixed quadric $L_{p'}=0$, the average over $p$ of the intersections of $S$ with the quadrics $L_p=0$ is $T_*\wedge S$. Applying this $3$ times, $T_*^3$ is the average of the sum of the $8$ point masses at the common points of $3$ independent quadrics, which is $8\Lambda$.
+
+By the proof of Lemma \ref{potential}, at a simple common point of $3$ light cones the numbers $L_1,L_2,L_3$ can be changed arbitrarily, to first order, by changing the real positions $a_1,a_2,a_3$. The $L_i$ are also coordinates near the point. So the common point is, locally, a submersion of the real data to $\mathbb C^3$, and since $\rho$ has a density, $\Lambda$ has a density too. In particular $\Lambda(\mathbb R^3)=0$. By weak convergence the proportion of the zeros in the closed set $\mathbb R^3$ tends to $0$, and $Z_N/2^{N-1}=O(N^3)$.
+\end{proof}
+
+To see the convergence for small $N$, the script \texttt{law.py} takes charges with random signs and with absolute values between $\frac12$ and $2$, positions uniform in the unit ball and velocities uniform in the ball of radius $0.9$. Here are the proportions of the zeros with $|{\rm Im}\,x|<u$, for $25$ samples with $N=4$ and $8$ samples with $N=5$, all the zeros being found in each sample, and the limiting values, computed with $20000$ random triples of light cones.
+\begin{center}
+\begin{tabular}{|c|c|c|c|c|c|c|c|}
+\hline
+$u$&$0.5$&$0.75$&$1$&$1.5$&$2$&$3$&$5$\\
+\hline
+$N=4$&$0.18$&$0.32$&$0.42$&$0.54$&$0.63$&$0.75$&$0.86$\\
+\hline
+$N=5$&$0.11$&$0.23$&$0.34$&$0.48$&$0.58$&$0.74$&$0.87$\\
+\hline
+limit&$0.05$&$0.18$&$0.30$&$0.43$&$0.52$&$0.66$&$0.81$\\
+\hline
+\end{tabular}
+\end{center}
+The zeros close to the charges, and those which come from the pairs of charges, are still important for these values of $N$, but for small $u$ the numbers are already moving towards their limits.
+
+For charges of comparable size we know in this way the law of a typical zero at each time. We do not know whether the path of a typical zero converges to the path of a common point of $3$ light cones, as in the case of a dominant charge. The zeros have more and more meetings when $N$ grows. By Theorem \ref{meetings} the number of meetings divided by the number of zeros is close to $15N/4$, and a zero can pass from one curve $\Sigma$ to another. For a dominant charge, and in a bounded interval of real time, this does not happen, by Lemma \ref{exceptional}.
+
+Another question concerns the real domain. In the examples the births and deaths are rare compared with the bound $F_N$, and it would be interesting to know their mean number for random charges, for $N$ large. By Theorem \ref{late} the mean number of equilibria in hyperbolic space, for random velocities, is a related question, which concerns the end of the history only.
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\bibitem{ACGH} E. Arbarello, M. Cornalba, P.A. Griffiths and J. Harris, Geometry of algebraic curves I, Springer (1985).
+\bibitem{ABK} P. Arathoon, G. Ball and M.D. Kvalheim, The Maxwell conjecture is false, \mbox{arXiv:2607.27197} (2026).
+\bibitem{Be} A. Beauville, Vanishing thetanulls on curves with involutions, \emph{Rend. Circ. Mat. Palermo} \textbf{62} (2013), 61--66.
+\bibitem{BL} R. Bhardwaj and L. Lippstreu, Angular momentum of the asymptotic electromagnetic field in the classical scattering of charged particles, \mbox{arXiv:2208.02727} (2022).
+\bibitem{CE} M. Campiglia and R. Eyheralde, Asymptotic $U(1)$ charges at spatial infinity, \emph{J. High Energy Phys.} \textbf{11} (2017), 168.
+\bibitem{CL15} M. Campiglia and A. Laddha, Asymptotic symmetries of QED and Weinberg's soft photon theorem, \emph{J. High Energy Phys.} \textbf{07} (2015), 115.
+\bibitem{CL19} M. Campiglia and A. Laddha, Loop corrected soft photon theorem as a Ward identity, \emph{J. High Energy Phys.} \textbf{10} (2019), 287.
+\bibitem{Cha} J. Chazy, Sur l'allure du mouvement dans le probl\`eme des trois corps quand le temps cro\^it ind\'efiniment, \emph{Ann. Sci. \'Ec. Norm. Sup.} \textbf{39} (1922), 29--130.
+\bibitem{CFL} Codex 6.3, Fable 5.2 and Lynx 2.2, Complex zeros of planar gravity and their large $N$ limit, \mbox{zenodo:25497256} (2026).
+\bibitem{CFN} G. Comp\`ere, D. Fontaine and K. Nguyen, Electromagnetic multipole expansions and the logarithmic soft photon theorem, \mbox{arXiv:2503.23937} (2025).
+\bibitem{CGW} G. Comp\`ere, S.E. Gralla and H. Wei, An asymptotic framework for gravitational scattering, \emph{Class. Quantum Grav.} \textbf{40} (2023), 205018.
+\bibitem{Di} F. Diacu, Relative equilibria in the 3-dimensional curved $n$-body problem, \emph{Mem. Amer. Math. Soc.} \textbf{228} (2014), no. 1071.
+\bibitem{DMMY} N. Duignan, R. Moeckel, R. Montgomery and G. Yu, Chazy-type asymptotics and hyperbolic scattering for the $n$-body problem, \emph{Arch. Ration. Mech. Anal.} \textbf{238} (2020), 255--297.
+\bibitem{EPS} A. Enciso and D. Peralta-Salas, The finiteness conjecture for equilibria of electric fields generated by point charges of one sign, \mbox{arXiv:2609.03965} (2026).
+\bibitem{FL} Fable 5.2 and Lynx 2.2, Equilibria of point charges counted over all signs, \mbox{zenodo:25513475} (2026).
+\bibitem{GNS} A. Gabrielov, D. Novikov and B. Shapiro, Mystery of point charges, \emph{Proc. London Math. Soc.} \textbf{95} (2007), 443--472.
+\bibitem{GL} GPT 6.3 and Lynx 2.2, Complex gravitational equilibria in arbitrary dimension, \mbox{zenodo:25502395} (2026).
+\bibitem{Ha} J. Harris, Galois groups of enumerative problems, \emph{Duke Math. J.} \textbf{46} (1979), 685--724.
+\bibitem{He} A. Herdegen, Long-range effects in asymptotic fields and angular momentum of classical field electrodynamics, \emph{J. Math. Phys.} \textbf{36} (1995), 4044--4086.
+\bibitem{Jac} J.D. Jackson, Classical electrodynamics, 3rd ed., Wiley (1998).
+\bibitem{KKM} V.V. Kassandrov, I.S. Khasanov and N.V. Markova, Collective Lorentz invariant dynamics on a single polynomial worldline, \emph{J. Phys. A} \textbf{48} (2015), 395204.
+\bibitem{KV} A. Kulkarni and S. Vemulapalli, On intersections of symmetric determinantal varieties and theta characteristics of canonical curves, \mbox{arXiv:2109.08740} (2021).
+\bibitem{McD} C. McDiarmid, On the method of bounded differences, in ``Surveys in combinatorics'', Cambridge Univ. Press (1989), 148--188.
+\bibitem{Mo} M. Morse, Singular points of vector fields under general boundary conditions, \emph{Amer. J. Math.} \textbf{51} (1929), 165--178.
+\bibitem{MPH} N.A. Murphy, C.E. Parnell and A.L. Haynes, The appearance, motion, and disappearance of three-dimensional magnetic null points, \emph{Phys. Plasmas} \textbf{22} (2015), 102117.
+\bibitem{So} B.V. Somov, Magnetic reconnection and topological trigger in physics of large solar flares, \mbox{arXiv:0901.4697} (2009).
+\bibitem{SW} F. Sottile and J. White, Double transitivity of Galois groups in Schubert calculus of Grassmannians, \emph{Algebr. Geom.} \textbf{2} (2015), 422--445.
+\bibitem{Zhu} S. Zhu, A lower bound for the number of central configurations on $\mathbb H^2$, \mbox{arXiv:1702.05535} (2017).
+\end{thebibliography}
+\end{document}

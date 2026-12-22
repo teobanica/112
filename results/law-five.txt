@@ -1,0 +1,13 @@
+zeros 2720
+  sample 0 zeros 2720
+  sample 1 zeros 2720
+  sample 2 zeros 2720
+  sample 3 zeros 2720
+  sample 4 zeros 2720
+  sample 5 zeros 2720
+  sample 6 zeros 2720
+  sample 7 zeros 2720
+zeros found 21760 of 21760
+radius     0.5   0.75    1.0    1.5    2.0    3.0    5.0
+|Im x|    0.107  0.227  0.343  0.484  0.577  0.735  0.865
+|Re x|    0.138  0.276  0.376  0.480  0.574  0.730  0.866

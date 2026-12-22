@@ -1,0 +1,8 @@
+common points of 3 light cones at one time: 8 expected 8
+branch times of the 8 points: 24 expected 24, real ones: 0
+points of the plane of 3 charges on their light cones: 24 expected 24
+common points of 4 light cones, over all times: 16 expected 16
+velocities times 0.3  near: 2 at distance [0.05309 0.05309]  far: 6 norms times lambda^2 [ 3.892  3.892 17.627 17.627 26.723 26.723]
+velocities times 0.1  near: 2 at distance [0.00563 0.00563]  far: 6 norms times lambda^2 [ 4.075  4.075 18.042 18.042 27.427 27.427]
+velocities times 0.03  near: 2 at distance [0.0005 0.0005]  far: 6 norms times lambda^2 [ 4.096  4.096 18.089 18.089 27.507 27.507]
+velocities times 0.01  near: 2 at distance [6.e-05 6.e-05]  far: 6 norms times lambda^2 [ 4.098  4.098 18.093 18.093 27.514 27.514]

@@ -1,0 +1,17 @@
+zeros 480
+loop 1 error 6e-13, separation 1e+00, moved 427
+loop 2 error 7e-13, separation 1e+00, moved 351
+loop 3 error 1e-12, separation 1e+00, moved 155
+loop 4 error 6e-13, separation 1e+00, moved 439
+loop 5 error 6e-13, separation 1e+00, moved 27
+a path was lost, loop not used
+loop 6 error 8e-13, separation 1e+00, moved 2
+loop 7 error 3e-13, separation 1e+00, moved 390
+loop 8 error 1e-12, separation 1e+00, moved 335
+loop 9 error 7e-13, separation 1e+00, moved 12
+loop 10 error 1e-12, separation 1e+00, moved 405
+loop 11 error 5e-13, separation 1e+00, moved 213
+loop 12 error 6e-13, separation 1e+00, moved 423
+loop 13 error 5e-13, separation 1e+00, moved 4
+loop 14 error 4e-13, separation 1e+00, moved 2
+orbits 1  odd generator True  cycle of prime length 283  so the group is S_480: True

@@ -1,0 +1,10 @@
+hyperbolic space 480 expected 480
+visits to infinity 504 expected 504
+zeros at one time 480 expected 480
+orbits under loops in time only: 1 after 6 loops
+    events 4 [1393, 2479]
+    events 4 [1393, 2479, 4003]
+    events 4 [1393, 2479, 4003, 5600]
+    events 4 [1393, 2479, 4003, 5600, 6487]
+    events 4 [1393, 2479, 4003, 5600, 6487, 6684]
+    events 4 [1393, 2479, 4003, 5600, 6487, 6684, 6696]

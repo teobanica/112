@@ -1,0 +1,14 @@
+hyperbolic space 52 expected 52
+visits to infinity 96 expected 96
+zeros at one time 52 expected 52
+orbits under loops in time only: 1 after 7 loops
+    events 3 [43, 80]
+    events 3 [43, 80, 140]
+    events 3 [43, 80, 140, 240]
+    events 3 [43, 80, 140, 240, 351]
+    events 3 [43, 80, 140, 240, 351, 414]
+    events 3 [43, 80, 140, 240, 351, 414, 431]
+    events 3 [43, 80, 140, 240, 351, 414, 431, 432]
+    events 3 [43, 80, 140, 240, 351, 414, 431, 432, 432]
+    events 3 [43, 80, 140, 240, 351, 414, 431, 432, 432, 432]
+events 432 expected 432

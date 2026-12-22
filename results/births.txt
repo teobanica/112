@@ -1,0 +1,42 @@
+events 432
+run 0 events 432 births and deaths at the times {'+--': [-3.537, -0.615], '+-+': [1.213, 1.615]}
+run 1 events 432 births and deaths at the times {}
+run 2 events 432 births and deaths at the times {'+++': [-4.765, -4.267, 2.706, 5.015], '+--': [-2.301, -2.3], '+-+': [-2.527, -2.526]}
+run 3 events 432 births and deaths at the times {'+-+': [-4.959, -3.573, -2.152, -1.827]}
+run 4 events 432 births and deaths at the times {}
+run 5 events 432 births and deaths at the times {'++-': [-0.437, -0.153, 0.122, 0.171, 0.582, 0.596], '+--': [-1.094, -0.999]}
+run 6 events 432 births and deaths at the times {}
+run 7 events 432 births and deaths at the times {'+--': [0.814, 0.877], '+++': [-2.38, -2.266]}
+run 8 events 431 births and deaths at the times {'+-+': [-4.344, -3.786, -3.489, -0.772, -0.68]}
+run 9 events 432 births and deaths at the times {}
+run 10 events 432 births and deaths at the times {'+--': [-1.205, -0.086, -0.056, 0.978], '++-': [2.257, 3.788, 4.856, 5.97]}
+run 11 events 432 births and deaths at the times {'+-+': [-6.862, -2.965, 7.22, 7.575]}
+run 12 events 432 births and deaths at the times {'++-': [-2.455, -0.933, 0.495, 0.502, 1.363, 2.285, 4.219, 7.151]}
+run 13 events 432 births and deaths at the times {'+--': [0.829, 1.065, 1.106, 1.382], '++-': [2.678, 2.985]}
+run 14 events 432 births and deaths at the times {}
+run 15 events 432 births and deaths at the times {'+++': [3.641, 3.757]}
+run 16 events 432 births and deaths at the times {'+--': [-1.002, -0.833, -0.744, -0.629, -0.23, -0.191, 0.162, 0.364], '++-': [1.958, 3.324, 4.179, 5.685]}
+run 17 events 431 births and deaths at the times {'++-': [-0.167, 0.226, 0.245, 0.262, 0.27, 0.309, 0.893]}
+run 18 events 432 births and deaths at the times {'+--': [-0.488, -0.469, 0.472, 0.527]}
+run 19 events 432 births and deaths at the times {'+-+': [-4.221, -3.345, 0.934, 1.875]}
+run 20 events 432 births and deaths at the times {}
+run 21 events 432 births and deaths at the times {'+++': [15.529, 16.518]}
+run 22 events 432 births and deaths at the times {}
+run 23 events 432 births and deaths at the times {}
+run 24 events 432 births and deaths at the times {'++-': [1.09, 1.209, 1.25, 1.355]}
+run 25 events 432 births and deaths at the times {'++-': [-0.871, -0.197, -0.142, -0.125], '+++': [4.51, 4.622]}
+run 26 events 432 births and deaths at the times {'+--': [6.203, 6.8, 8.893, 11.119]}
+run 27 events 432 births and deaths at the times {'+-+': [-0.603, -0.188]}
+run 28 events 432 births and deaths at the times {'+--': [1.858, 3.103, 4.023, 4.464], '+-+': [-0.25, -0.246], '++-': [-0.415, -0.315, 1.203, 1.665]}
+run 29 events 432 births and deaths at the times {'+++': [-1.47, -1.469]}
+run 30 events 432 births and deaths at the times {}
+run 31 events 432 births and deaths at the times {'++-': [3.086, 3.509]}
+run 32 events 432 births and deaths at the times {'++-': [0.644, 0.749], '+-+': [-1.633, -1.288], '+--': [-1.468, -1.153, 0.127, 0.731], '+++': [1.608, 1.706]}
+run 33 events 432 births and deaths at the times {'+--': [0.725, 1.152, 3.961, 3.987, 7.703, 8.858]}
+run 34 events 432 births and deaths at the times {}
+run 35 events 432 births and deaths at the times {}
+run 36 events 432 births and deaths at the times {'++-': [2.302, 2.325]}
+run 37 events 432 births and deaths at the times {'+-+': [-2.504, -0.902, -0.746, 0.203], '+--': [0.78, 0.871], '+++': [1.455, 1.575, 1.931, 1.934]}
+run 38 events 432 births and deaths at the times {'++-': [6.107, 7.067]}
+run 39 events 432 births and deaths at the times {}
+runs: 40, with births or deaths: 28, mean number for all the sign classes together: 3.80, largest 12

@@ -1,0 +1,6 @@
+time 0.0  branches near {1: 48, 2: 216, 3: 216} small charges, distinct zeros 480 expected 480  largest distance to the limit points 4.7e-04
+time 0.5  branches near {1: 48, 2: 216, 3: 216} small charges, distinct zeros 480 expected 480  largest distance to the limit points 2.4e-04
+time 1.0  branches near {1: 48, 2: 216, 3: 216} small charges, distinct zeros 480 expected 480  largest distance to the limit points 1.6e-04
+time 0.0  branches near {1: 128, 2: 864, 3: 1728} small charges, distinct zeros 2720 expected 2720  largest distance to the limit points 4.4e-04
+time 0.5  branches near {1: 128, 2: 864, 3: 1728} small charges, distinct zeros 2720 expected 2720  largest distance to the limit points 1.9e-03
+time 1.0  branches near {1: 128, 2: 864, 3: 1728} small charges, distinct zeros 2720 expected 2720  largest distance to the limit points 6.7e-04

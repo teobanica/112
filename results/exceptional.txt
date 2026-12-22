@@ -1,0 +1,5 @@
+2 of the 8 points meet                               solutions 24, degree of the gcd with the derivative 0
+a 4th light cone                                     solutions 16, degree of the gcd with the derivative 0
+in the plane of the 3 charges                        solutions 24, degree of the gcd with the derivative 0
+in the plane of 2 of them and of the dominant charge solutions 24, degree of the gcd with the derivative 0
+dimension of the space of the minors of the net: 12 expected 12

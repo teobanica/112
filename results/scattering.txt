@@ -1,0 +1,7 @@
+final speeds [0.383 0.309 0.373 0.224]
+equilibria in hyperbolic space: 3 speeds [0.12  0.166 0.148]
+coefficient of log t: [0.151, 0.344, 0.352]
+t = 1e+02  |x-t xi|/log t: [0.145, 0.45, 0.237]
+t = 1e+03  |x-t xi|/log t: [0.15, 0.41, 0.22]  error of the coefficient, from the last 2 times: [1.035, 0.0203, 0.0672]
+t = 1e+04  |x-t xi|/log t: [0.134, 0.391, 0.236]  error of the coefficient, from the last 2 times: [0.1912, 0.0041, 0.0085]
+t = 1e+05  |x-t xi|/log t: [0.126, 0.381, 0.252]  error of the coefficient, from the last 2 times: [0.0272, 0.0007, 0.001]

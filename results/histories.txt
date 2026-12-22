@@ -1,0 +1,16 @@
+zeros 52 52
+run 0  velocities uniform in the ball of radius 0.9
+   +++ H3: 2 | 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 | limit speeds [0.52 0.74]
+   ++- H3: 2 | 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 | limit speeds [0.74 1.85]
+   +-+ H3: 2 | 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 4 4 2 2 2 2 2 2 2 2 | limit speeds [0.55 1.61]
+   +-- H3: 2 | 2 2 2 2 2 4 4 4 4 4 4 4 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 | limit speeds [0.43 2.41]
+run 1  velocities uniform in the ball of radius 0.9
+   +++ H3: 2 | 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 | limit speeds [0.54 0.58]
+   ++- H3: 2 | 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 | limit speeds [0.37 1.5 ]
+   +-+ H3: 2 | 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 | limit speeds [0.6 1.7]
+   +-- H3: 2 | 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 | limit speeds [0.6 3. ]
+run 2  velocities uniform in the ball of radius 0.9
+   +++ H3: 2 | 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 4 4 4 2 2 2 | limit speeds [0.65 0.7 ]
+   ++- H3: 2 | 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 | limit speeds [0.33 1.17]
+   +-+ H3: 2 | 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 | limit speeds [ 0.76 22.73]
+   +-- H3: 2 | 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 | limit speeds [0.74 2.58]

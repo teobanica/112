@@ -1,0 +1,3 @@
+N = 3  sign classes tested: 400  failures of the index formula: 0  failures of the criterion for equilibria outside: 0  values of chi(f<0): {np.int64(0): 112, np.int64(1): 287, np.int64(2): 1}
+   one sign 100 classes, mean number of limit speeds below c: 2.00, above c: 0.00  range of the total 2 2
+   both signs 300 classes, mean number of limit speeds below c: 1.03, above c: 1.00  range of the total 2 6
